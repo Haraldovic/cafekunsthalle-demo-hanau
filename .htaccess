@@ -14,9 +14,9 @@ RewriteRule ^$ /feiern.html [R=301,L,QSD]
 RewriteCond %{QUERY_STRING} ^p=3355$
 RewriteRule ^$ /reservierung.html [R=301,L,QSD]
 RewriteRule ^wp-sitemap\.xml$ /sitemap.xml [R=301,L]
-RewriteRule ^dascafe/?$ das-cafe.html [R=301,L]
-RewriteRule ^menu/?$ speisekarte.html [R=301,L]
-RewriteRule ^feier/?$ feiern.html [R=301,L]
-RewriteRule ^kontakt/?$ reservierung.html [R=301,L]
+RewriteRule ^dascafe/?$ /das-cafe.html [R=301,L]
+RewriteRule ^menu/?$ /speisekarte.html [R=301,L]
+RewriteRule ^feier/?$ /feiern.html [R=301,L]
+RewriteRule ^kontakt/?$ /reservierung.html [R=301,L]
 </IfModule>
 ErrorDocument 404 /404.html
