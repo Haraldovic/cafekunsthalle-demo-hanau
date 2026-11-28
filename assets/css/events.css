@@ -49,5 +49,6 @@
 @media (max-width: 760px) {
   .event-intro, .event-room-head, .event-contact-grid { grid-template-columns: 1fr; gap: 14px; }
   .event-groups, .event-rooms { grid-template-columns: 1fr; gap: 24px; }
+  .event-rooms .terrace-photo { aspect-ratio: 4 / 3; }
   .event-contact-grid { gap: 21px; }
 }

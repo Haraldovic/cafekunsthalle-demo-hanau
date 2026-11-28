@@ -26,15 +26,15 @@
     gutschein: ['Ein Café-Gutschein.', 'Fragen Sie Ihren Wunschbetrag an. Unser Team meldet sich bei Ihnen und stimmt die Übergabe mit Ihnen ab.', 'Gutscheinanfrage', 'Ihre Wünsche zum Gutschein']
   };
 
-  // The photographs show previous events at the café.
   const pictures = {
     empfang: ['empfang-glaeser', 'Sektgläser und Blumen für einen Empfang auf der Terrasse', 'Ein Empfang auf der Terrasse'],
+    fruehstueck: ['foyer-fenstertische', 'Cafétische am Fenster vor farbigen Vorhängen im Foyer', 'Frühstück im Foyer'],
     tafel: ['festtafel-abend', 'Gedeckte Tafel mit Weingläsern und Blumenschmuck im Abendlicht', 'Die Festtafel im Abendlicht'],
     foyer: ['vernissage-im-foyer', 'Gäste im farbig beleuchteten Foyer bei einer Abendveranstaltung', 'Ein Abend im Foyer der Kunsthalle'],
     musik: ['musik-am-abend', 'Musikprogramm bei einer Abendveranstaltung im Café', 'Musik am Abend im Café']
   };
   const occasionPictures = {
-    hochzeit: 'tafel', geburtstag: 'tafel', jubilaeum: 'empfang', firmenfeier: 'foyer',
+    hochzeit: 'tafel', geburtstag: 'tafel', jubilaeum: 'empfang', firmenfeier: 'foyer', fruehstueck: 'fruehstueck',
     kongress: 'foyer', empfang: 'empfang', musik: 'musik', anderes: 'empfang'
   };
   const occasionNames = Object.fromEntries(Array.from(occasions.querySelectorAll('input'), radio => [
@@ -82,7 +82,8 @@
     const details = [];
     if (occasion) details.push(occasionNames[occasion]);
     if (fields.guests.value && fields.guests.validity.valid) {
-      details.push(fields.guests.value + (fields.guests.value === '1' ? ' Person' : ' Personen'));
+      const guests = fields.guests.valueAsNumber;
+      details.push(guests + (guests === 1 ? ' Person' : ' Personen'));
     }
     if (fields.date.value && fields.date.validity.valid) details.push(fields.date.value.split('-').reverse().join('.'));
     if (fields.eventTime.value && fields.eventTime.validity.valid) details.push(fields.eventTime.value + ' Uhr');
@@ -147,6 +148,9 @@
 
   function payload() {
     const data = Object.fromEntries(Array.from(new FormData(form), ([key, value]) => [key, value.trim()]));
+    for (const name of ['guests', 'value']) {
+      if (data[name]) data[name] = String(fields.namedItem(name).valueAsNumber);
+    }
     if (data.type === 'feier') {
       data.time = data.eventTime;
       delete data.eventTime;
@@ -243,7 +247,7 @@
         return;
       }
       form.hidden = true;
-      newRequest.href = location.href;
+      newRequest.href = location.pathname + location.search;
       newRequest.hidden = false;
       status.textContent = data.type === 'tisch'
         ? 'Vielen Dank. Ihre Anfrage wurde zum Versand übergeben. Das Café meldet sich bei Ihnen, um den Tisch zu bestätigen.'
