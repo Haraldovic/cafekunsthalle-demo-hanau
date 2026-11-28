@@ -296,7 +296,7 @@
 /* Gift vouchers */
 .gift-lead { align-items: start; }
 .gift-lead .ip-kicker { display: flex; gap: .65rem; align-items: center; }
-.gift-mark { width: 1.65rem; height: 2px; background: #bd602b; }
+.gift-mark { width: 1.65rem; height: 2px; background: var(--logo-orange); }
 .gift-image { margin: .12rem 0 0; }
 .gift-image img { width: 100%; }
 .gift-choice { padding-block: 1.15rem .4rem; border-block: 1px solid var(--ip-line); }
@@ -319,14 +319,15 @@
   gap: .3rem;
   min-height: 48px;
   padding: .55rem .85rem;
-  border: 1px solid #bd9982;
-  background: #f4e6d8;
-  color: #603519;
+  border: 1px solid #77867b;
+  box-shadow: inset 0 -3px var(--logo-orange);
+  background: var(--ip-paper);
+  color: var(--ip-ink);
   font-size: 1.08rem;
   font-weight: 650;
   white-space: nowrap;
 }
-.gift-values a:is(:hover,:focus-visible) { background: #ebd2bc; }
+.gift-values a:is(:hover,:focus-visible) { background: var(--logo-orange); color: var(--on-orange); border-color: currentColor; }
 .gift-values span { font-size: .95rem; }
 .gift-custom { margin-top: .25rem; }
 .gift-custom summary {
@@ -336,7 +337,7 @@
   cursor: pointer;
   font-weight: 550;
 }
-.gift-custom summary::marker { color: #9b4b27; }
+.gift-custom summary::marker { color: var(--ip-ink); }
 .gift-custom form { margin-bottom: .9rem; }
 .gift-custom label { display: block; margin: .1rem 0 .35rem; font-size: .9rem; }
 .gift-custom form > div { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem; }
@@ -365,12 +366,11 @@
   gap: .6rem;
   min-height: 48px;
   padding: .4rem 0;
-  border-bottom: 2px solid #c36b2b;
+  border-bottom: 2px solid var(--logo-orange);
   font: 400 clamp(1.45rem,2vw,1.75rem)/1.3 var(--serif);
 }
 .event-brochure small {
   font: 650 .77rem/1.35 var(--sans);
   letter-spacing: .04em;
-  color: #914311;
 }
-.event-brochure:is(:hover,:focus-visible) { color: #914311; }
+.event-brochure:is(:hover,:focus-visible) { border-bottom-color: currentColor; }

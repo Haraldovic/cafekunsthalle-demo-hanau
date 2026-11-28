@@ -1,7 +1,7 @@
 @font-face{font-family:Instrument Serif;src:url(../fonts/InstrumentSerif-Regular.woff) format("woff");font-display:swap}
 @font-face{font-family:Instrument Serif;src:url(../fonts/InstrumentSerif-Italic.woff) format("woff");font-style:italic;font-display:swap}
 @font-face{font-family:DM Sans;src:url(../fonts/DM-Sans.woff) format("woff");font-weight:100 1000;font-display:swap}
-:root{--paper:#f8f5ed;--ivory:#f8f5ed;--ink:#203c32;--forest:#203e36;--green:#203e36;--muted:#536056;--line:#d4d5c7;--accent:#a84e2c;--serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--pad:clamp(1.25rem,5vw,6rem);color-scheme:light}
+:root{--paper:#f8f5ed;--ivory:#f8f5ed;--ink:#203c32;--forest:#203e36;--green:#203e36;--muted:#536056;--line:#d4d5c7;--logo-orange:#ee7f00;--on-orange:#172d26;--serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--pad:clamp(1.25rem,5vw,6rem);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:1rem}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
@@ -15,7 +15,7 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer;color:inherit}
 img{display:block;max-width:100%;height:auto}
 button,a,input,select,textarea{touch-action:manipulation}
-:focus-visible{outline:3px solid #b55430;outline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--logo-orange)}
 [hidden]{display:none!important}
 .container{width:min(calc(100% - var(--pad) * 2),1420px);margin-inline:auto}
 .section{padding-block:clamp(3.5rem,7vw,8rem)}
@@ -23,7 +23,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 .sr-only,.skip:not(:focus){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 .skip:focus{position:fixed;top:8px;left:8px;z-index:99;padding:12px;background:white}
 .eyebrow{display:flex;align-items:center;gap:12px;font:650 .69rem/1.5 var(--sans);letter-spacing:.155em;text-transform:uppercase}
-.marked::before{content:"";width:30px;height:1px;background:#b66340;flex:none}
+.marked::before{content:"";width:30px;height:2px;background:var(--logo-orange);flex:none}
 .btn,.text-link,.underlink{display:inline-flex;align-items:center;justify-content:center;gap:14px;font:600 .88rem/1.35 var(--sans);letter-spacing:.008em}
 .btn{border:1px solid currentColor;padding:15px 21px;min-height:48px;background:transparent}
 .btn.primary{background:var(--forest);border-color:var(--forest);color:#fffdf7}
@@ -31,7 +31,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 .btn .icon,.text-link .icon,.underlink .icon{width:17px;height:17px;transition:transform .2s}
 a:hover>.icon{transform:translateX(3px)}
 .text-link,.underlink{padding:5px 0 4px;border-bottom:1px solid #839086}
-.text-link:hover,.underlink:hover{border-color:var(--accent);color:#8f432a}
+.text-link:is(:hover,:focus-visible),.underlink:is(:hover,:focus-visible){border-color:var(--logo-orange);text-decoration:underline;text-underline-offset:.18em}
 .site-header{background:var(--paper);position:relative;z-index:10;border-bottom:1px solid var(--line)}
 .header-inner{max-width:1680px;margin:auto;min-height:87px;padding:14px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:28px}
 .brand,.footer-brand{display:inline-flex;align-items:center;gap:12px;flex:none}
@@ -40,7 +40,7 @@ a:hover>.icon{transform:translateX(3px)}
 .footer-brand div{font:400 1.69rem/1 var(--serif);letter-spacing:-.025em}
 .footer-brand small{display:block;font:600 .53rem/1.1 var(--sans);text-transform:uppercase;letter-spacing:.24em;margin-top:6px}
 .desktop-nav{display:flex;align-items:center;gap:clamp(18px,2.35vw,44px);font-size:.83rem;font-weight:550}
-.desktop-nav a:hover,.desktop-nav a[aria-current],.desktop-nav a.in-section{color:#944625;text-decoration:underline;text-underline-offset:6px}
+.desktop-nav a:hover,.desktop-nav a[aria-current],.desktop-nav a.in-section{color:var(--ink);text-decoration:underline solid var(--logo-orange) 2px;text-underline-offset:6px}
 .nav-more,.nav-toggle{display:none}
 .header-actions{display:flex;align-items:center;gap:10px}
 .header-cta{min-height:42px;padding:11px 17px;font-size:.81rem}

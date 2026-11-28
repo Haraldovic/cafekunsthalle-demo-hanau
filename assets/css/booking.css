@@ -37,11 +37,11 @@
   width: fit-content;
   min-height: 48px;
   padding: .55rem 0;
-  border-bottom: 2px solid #b55724;
+  border-bottom: 2px solid var(--logo-orange);
 }
 .booking-brochure strong { font: 400 1.55rem/1.25 var(--serif); }
-.booking-brochure > span { font: 600 .85rem/1.2 var(--sans); color: #864514; }
-.booking-brochure:hover strong { text-decoration: underline; text-underline-offset: .15em; }
+.booking-brochure > span { font: 600 .85rem/1.2 var(--sans); }
+.booking-intro-links > .booking-brochure:is(:hover, :focus-visible) { border-bottom-color: currentColor; }
 .booking .booking-textlink, .booking-policy a, .booking-alternatives p a {
   text-decoration: underline; text-underline-offset: .22em;
 }
@@ -73,7 +73,7 @@
 }
 .booking select { appearance: auto; }
 .booking textarea { resize: vertical; }
-.booking :focus-visible { outline: 2px solid #925332; outline-offset: 3px; }
+.booking :focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
 .booking fieldset { margin: .5rem 0 0; min-width: 0; max-width: 100%; border: none; padding: 0; }
 .booking legend { padding: 0; margin: 0 0 .7rem; font: 400 clamp(1.8rem,3.1vw,2.3rem)/1.1 var(--serif); letter-spacing: -.02em; }
 .occasion-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
@@ -91,7 +91,7 @@
 .occasion-options input:checked { border-color: #fff8e7; background: #fff8e7; box-shadow: inset 0 0 0 3px #304b3c; }
 .occasion-options input:checked + span { background: #304b3c; color: #fffdf4; border-color: #304b3c; }
 .occasion-options input:focus-visible { outline: none; }
-.occasion-options input:focus-visible + span { outline: 2px solid #925332; outline-offset: 2px; }
+.occasion-options input:focus-visible + span { outline: 2px solid var(--forest); outline-offset: 2px; }
 @media (hover:hover) {
   .occasion-options label:hover input:not(:checked) + span { background: #e8eddf; }
 }
@@ -120,7 +120,7 @@
 .booking-picker input::-webkit-date-and-time-value { min-width: 0; text-align: start; }
 .booking-picker input::-webkit-datetime-edit { min-width: 0; padding: 0; }
 .booking-schedule { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr) minmax(0,1fr); gap: .8rem; }
-.booking-summary { border-left: 2px solid #a8643e; padding: .4rem .8rem; margin-top: .85rem; font-size: .93rem; background: #f1f2e5; }
+.booking-summary { border-left: 2px solid var(--logo-orange); padding: .4rem .8rem; margin-top: .85rem; font-size: .93rem; background: #f1f2e5; }
 .booking-contact-fields { padding-top: .3rem; }
 .booking .booking-policy, .booking .booking-method, .booking-alternatives p { font-size: .83rem; line-height: 1.55; color: #46564c; margin: .85rem 0; }
 .booking .booking-policy { margin-top: 1.25rem; }

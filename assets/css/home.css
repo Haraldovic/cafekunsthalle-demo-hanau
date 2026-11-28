@@ -34,13 +34,14 @@
 .mast-arrow { display: none; }
 .mast-actions .btn { padding-inline: clamp(14px, 1.65vw, 24px); }
 .mast-actions .btn.primary {
-  background: #ee7f00;
-  border-color: #a95500;
-  color: #2c261c;
+  background: var(--logo-orange);
+  border-color: var(--on-orange);
+  color: var(--on-orange);
 }
 .mast-actions .btn.primary:is(:hover,:focus-visible) {
-  background: #ff941a;
-  border-color: #884400;
+  background: var(--logo-orange);
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 .mast-actions .btn.primary:focus-visible { outline-color: var(--ink); }
 
@@ -85,7 +86,7 @@
 }
 .visit-band {
   color: #fffdf3;
-  background: #203d34;
+  background: #1c362c;
 }
 .visit-band-inner {
   display: grid;
@@ -104,7 +105,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #ffad64;
+  color: var(--logo-orange);
   font-size: .88rem;
   font-weight: 650;
   line-height: 1.35;
@@ -127,7 +128,7 @@
 .visit-band-inner strong { white-space: nowrap; margin-left: .18em; font-weight: 650; }
 .visit-band-inner a { text-decoration: underline; text-decoration-color: #a9bbae; text-underline-offset: .21em; }
 .visit-band-inner a:is(:hover,:focus-visible) { text-decoration-color: currentColor; }
-.visit-band-inner a:focus-visible { outline-color: #ffddab; }
+.visit-band-inner a:focus-visible { outline-color: var(--logo-orange); }
 .band-route { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 .55rem; }
 .visit-band-inner .band-route { text-decoration: none; }
 .band-route > span { text-decoration: underline; text-decoration-color: #a9bbae; text-underline-offset: .21em; }
@@ -315,7 +316,6 @@
   font-size: clamp(2.5rem, 4.5vw, 5.3rem);
   line-height: 1.03;
 }
-.menu-feature-copy h2 em { color: #974415; }
 .menu-feature-copy > p:not(.eyebrow) { max-width: 46ch; color: #455548; }
 .menu-feature-copy .dish-price {
   margin-block: .75rem .15rem;

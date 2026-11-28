@@ -12,7 +12,7 @@
 .event-groups { margin-top: clamp(24px, 3vw, 50px); }
 .event-groups h3 { margin-bottom: .6em; }
 .event-groups a { min-height: 52px; padding-block: .85rem; font-weight: 550; }
-.event-groups a:is(:hover, :focus-visible) { color: #854429; }
+.event-groups a:is(:hover, :focus-visible) { box-shadow: inset 0 -2px var(--logo-orange); }
 .event-groups a span { transition: transform .2s; }
 .event-groups a:is(:hover, :focus-visible) span { transform: translateX(3px); }
 .event-room-head { align-items: end; margin-bottom: clamp(20px, 3vw, 44px); }
@@ -31,7 +31,7 @@
 .event-contact .ip-kicker, .event-contact p, .event-contact h2 em { color: #e3e8d8; }
 .event-contact-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .event-contact-links a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: underline; text-underline-offset: 4px; }
-.event-start { background: var(--paper); color: var(--ip-ink); padding: clamp(20px, 3vw, 42px); border-top: 3px solid #b46b45; }
+.event-start { background: var(--paper); color: var(--ip-ink); padding: clamp(20px, 3vw, 42px); border-top: 3px solid var(--logo-orange); }
 .event-start label { display: block; margin: 0 0 7px; font-size: .93rem; font-weight: 600; }
 .event-start label span { color: var(--ip-dim); font-weight: 400; }
 .event-start input:not([type=hidden]), .event-start select {
