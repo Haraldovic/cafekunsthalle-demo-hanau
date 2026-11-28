@@ -7,8 +7,15 @@
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
   }
-  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  toggle.addEventListener('click', event => {
+    const open = !nav.classList.contains('open');
+    setMenu(open);
+    if (open && event.detail === 0) nav.querySelector('a').focus();
+  });
   document.addEventListener('click', event => {
+    if (nav.classList.contains('open') && !event.target.closest('.site-header')) setMenu(false);
+  });
+  document.addEventListener('focusin', event => {
     if (nav.classList.contains('open') && !event.target.closest('.site-header')) setMenu(false);
   });
   document.addEventListener('keydown', event => {
@@ -20,20 +27,6 @@
   window.matchMedia('(min-width:991px)').addEventListener('change', event => {
     if (event.matches) setMenu(false);
   });
-  const slides = Array.from(document.querySelectorAll('.hero-slide'));
-  let slideIndex = 0;
-  for (const button of document.querySelectorAll('[data-slide]')) {
-    button.addEventListener('click', () => {
-      slides[slideIndex].hidden = true;
-      slideIndex = (slideIndex + Number(button.dataset.slide) + slides.length) % slides.length;
-      const slide = slides[slideIndex];
-      slide.hidden = false;
-      const count = String(slideIndex + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
-      document.querySelector('#slide-counter').textContent = count;
-      document.querySelector('#slide-caption').textContent = slide.dataset.cap;
-      document.querySelector('#slide-announcement').textContent = slide.dataset.cap + ', Bild ' + count;
-    });
-  }
   const items = Array.from(document.querySelectorAll('.gallery-item'));
   const dialog = document.querySelector('#lightbox');
   if (!dialog || !items.length) return;
