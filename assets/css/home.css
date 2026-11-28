@@ -1,6 +1,6 @@
 /* The architectural drawing introduces the café and its evening events. */
 .masthead {
-  background: #f7f3e9;
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 .mast-layout {
@@ -33,17 +33,16 @@
 }
 .mast-arrow { display: none; }
 .mast-actions .btn { padding-inline: clamp(14px, 1.65vw, 24px); }
-.mast-actions .btn.primary {
-  background: var(--logo-orange);
-  border-color: var(--on-orange);
-  color: var(--on-orange);
+.mast-event .mast-arrow {
+  display: block;
+  color: var(--logo-orange);
+  font-size: 1.25rem;
+  line-height: 1;
 }
-.mast-actions .btn.primary:is(:hover,:focus-visible) {
-  background: var(--logo-orange);
+.mast-event:is(:hover,:focus-visible) {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.mast-actions .btn.primary:focus-visible { outline-color: var(--ink); }
 
 .mast-link {
   display: inline-flex;
@@ -66,17 +65,21 @@
   transform-origin: left;
 }
 .mast-link:hover::before, .mast-link:focus-visible::before { transform: scaleX(.87); opacity: 1; }
-.mast-art { min-width: 0; mix-blend-mode: multiply; }
+.mast-art { min-width: 0; }
 .artwork-crop {
   aspect-ratio: 2.10;
   overflow: hidden;
+  background: var(--paper);
+  isolation: isolate;
 }
 .artwork-crop img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center bottom;
-  filter: saturate(.82) contrast(1.16) brightness(1.075);
+  /* Lift the scan's ivory paper to white so only the drawing darkens the page. */
+  filter: saturate(.82) contrast(1.12) brightness(1.14);
+  mix-blend-mode: multiply;
 }
 .mast-art figcaption {
   margin-top: 11px;
