@@ -109,6 +109,11 @@
   .booking-schedule [data-field="guests"] { grid-column: 1 / -1; }
   .booking-grid label:has(input[type="email"]), .booking-grid label:has(input[type="tel"]) { grid-column: 1 / -1; }
 }
+@media (max-width: 440px) {
+  .booking-schedule { grid-template-columns: minmax(0, 1fr); }
+  .booking-grid label { font-size: .96rem; }
+  .booking .booking-help, .booking .booking-method, .booking .booking-policy { font-size: .94rem; }
+}
 @media (max-width:380px) {
   .booking-panel { padding: .95rem; }
 }
