@@ -96,7 +96,7 @@ if ($type === 'feier') {
     $occasions = [
         'hochzeit' => 'Hochzeit', 'geburtstag' => 'Geburtstag', 'jubilaeum' => 'Jubiläum',
         'firmenfeier' => 'Firmenfeier', 'fruehstueck' => 'Frühstück', 'kongress' => 'Kongress',
-        'empfang' => 'Empfang',
+        'empfang' => 'Empfang', 'lesung' => 'Lesung',
         'musik' => 'Musik & Tanz', 'anderes' => 'Anderer Anlass',
     ];
     $occasion = field($data, 'occasion', 20);

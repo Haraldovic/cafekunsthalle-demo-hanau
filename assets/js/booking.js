@@ -20,10 +20,17 @@
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
   });
   const variants = {
-    tisch: ['Ein Tisch für Sie.', 'Für Ihren Besuch im Café können Sie hier einen Tisch anfragen. Unser Team bestätigt Ihnen den Termin persönlich.', 'Tischreservierung', 'Wünsche zum Besuch'],
-    feier: ['Ihr Fest in der Kunsthalle.', 'Ein Empfang auf der Terrasse, ein Geburtstagsessen oder ein Abend mit Ihrem Team. Erzählen Sie uns, was Sie vorhaben. Skender Azemi bespricht den Rahmen Ihrer Feier persönlich mit Ihnen.', 'Veranstaltungsanfrage', 'Was wünschen Sie sich für Ihre Feier?'],
+    tisch: ['Ein Tisch für Sie.', 'Wann möchten Sie uns besuchen? Wählen Sie den Tag, die Uhrzeit und die Anzahl der Gäste.', 'Tischreservierung', 'Wünsche zum Besuch'],
+    feier: ['Ihr Fest in der Kunsthalle.', 'Ob Geburtstagsessen im Foyer oder Empfang auf der Terrasse – erzählen Sie uns, wie Sie feiern möchten. Skender Azemi bespricht die Einzelheiten mit Ihnen.', 'Veranstaltungsanfrage', 'Was wünschen Sie sich für Ihre Feier?'],
     bankett: ['Die Bankettmappe.', 'Die Bankettmappe gibt Ihnen einen Einblick in die Räume und Möglichkeiten für Ihre Feier. Ihre Fragen zu einer Feier beantworten wir gerne persönlich.', 'Anfrage zur Bankettmappe', 'Ihre Fragen zur Veranstaltung'],
     gutschein: ['Ein Café-Gutschein.', 'Fragen Sie Ihren Wunschbetrag an. Unser Team meldet sich bei Ihnen und stimmt die Übergabe mit Ihnen ab.', 'Gutscheinanfrage', 'Ihre Wünsche zum Gutschein']
+  };
+
+  const thankYou = {
+    tisch: 'Vielen Dank für Ihre Tischanfrage. Wir prüfen Ihren Wunschtermin und melden uns bei Ihnen.',
+    feier: 'Vielen Dank für Ihre Anfrage. Wir melden uns bei Ihnen, um Ihre Veranstaltung gemeinsam zu planen.',
+    bankett: 'Vielen Dank für Ihre Nachricht. Wir melden uns bei Ihnen und beantworten Ihre Fragen zur Bankettmappe.',
+    gutschein: 'Vielen Dank für Ihre Gutscheinanfrage. Wir melden uns bei Ihnen, um die Übergabe zu vereinbaren.'
   };
 
   const pictures = {
@@ -35,7 +42,7 @@
   };
   const occasionPictures = {
     hochzeit: 'tafel', geburtstag: 'tafel', jubilaeum: 'empfang', firmenfeier: 'foyer', fruehstueck: 'fruehstueck',
-    kongress: 'foyer', empfang: 'empfang', musik: 'musik', anderes: 'empfang'
+    kongress: 'foyer', empfang: 'empfang', lesung: 'foyer', musik: 'musik', anderes: 'empfang'
   };
   const occasionNames = Object.fromEntries(Array.from(occasions.querySelectorAll('input'), radio => [
     radio.value, radio.labels[0].textContent.trim()
@@ -249,9 +256,7 @@
       form.hidden = true;
       newRequest.href = location.pathname + location.search;
       newRequest.hidden = false;
-      status.textContent = data.type === 'tisch'
-        ? 'Vielen Dank. Ihre Anfrage wurde zum Versand übergeben. Das Café meldet sich bei Ihnen, um den Tisch zu bestätigen.'
-        : 'Vielen Dank. Ihre Anfrage wurde zum Versand übergeben. Unser Team meldet sich persönlich bei Ihnen.';
+      status.textContent = thankYou[data.type];
       status.focus();
     } catch {
       status.textContent = 'Die Verbindung wurde unterbrochen. Ob der Versand erfolgt ist, ist unklar. Sie können dieselbe Anfrage erneut prüfen lassen oder das Café direkt kontaktieren.';
