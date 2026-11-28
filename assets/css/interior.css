@@ -274,3 +274,21 @@
   .ip-twoframes { grid-template-columns: 1fr; }
   .ip-twoframes .ip-figure:nth-child(2) { margin-top: 0; }
 }
+
+.venue-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .65rem 2rem;
+  padding: 1.2rem 0 2rem;
+  border-top: 1px solid var(--ip-line);
+}
+.venue-sources .ip-kicker { margin: 0; }
+.venue-sources a, .art-source {
+  display: inline-block;
+  color: var(--ip-ink);
+  font-size: .89rem;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.art-source { margin-block: .65rem .2rem; }

@@ -7,7 +7,9 @@
   const fields = form.elements;
   const status = document.getElementById('booking-status');
   const alternative = document.getElementById('booking-fallback');
-  const submit = form.querySelector('[type="submit"]');
+  const occasions = document.getElementById('booking-occasion');
+  const summary = document.getElementById('booking-summary');
+  const eventPhoto = document.getElementById('booking-photo');
   const submitLabel = document.getElementById('booking-submit-label');
   const method = document.getElementById('booking-method');
   const emailLink = document.getElementById('booking-email');
@@ -19,10 +21,25 @@
   });
   const variants = {
     tisch: ['Ein Tisch für Sie.', 'Für Ihren Besuch im Café können Sie hier einen Tisch anfragen. Unser Team bestätigt Ihnen den Termin persönlich.', 'Tischreservierung', 'Wünsche zum Besuch'],
-    feier: ['Ihre Veranstaltung.', 'Empfang, Hochzeit oder Firmenfeier: Erzählen Sie uns von Ihrem Anlass. Skender Azemi bespricht die Möglichkeiten im Café mit Ihnen.', 'Veranstaltungsanfrage', 'Anlass und Vorstellungen'],
+    feier: ['Ihr Fest in der Kunsthalle.', 'Ein Empfang auf der Terrasse, ein Geburtstagsessen oder ein Abend mit Ihrem Team. Erzählen Sie uns, was Sie vorhaben. Skender Azemi bespricht den Rahmen Ihrer Feier persönlich mit Ihnen.', 'Veranstaltungsanfrage', 'Was wünschen Sie sich für Ihre Feier?'],
     bankett: ['Die Bankettmappe.', 'Die Bankettmappe gibt Ihnen einen Einblick in die Räume und Möglichkeiten für Ihre Feier. Ihre Fragen zu einer Feier beantworten wir gerne persönlich.', 'Anfrage zur Bankettmappe', 'Ihre Fragen zur Veranstaltung'],
     gutschein: ['Ein Café-Gutschein.', 'Fragen Sie Ihren Wunschbetrag an. Unser Team meldet sich bei Ihnen und stimmt die Übergabe mit Ihnen ab.', 'Gutscheinanfrage', 'Ihre Wünsche zum Gutschein']
   };
+
+  // The photographs show previous events at the café.
+  const pictures = {
+    empfang: ['empfang-glaeser', 'Sektgläser und Blumen für einen Empfang auf der Terrasse', 'Ein Empfang auf der Terrasse'],
+    tafel: ['festtafel-abend', 'Gedeckte Tafel mit Weingläsern und Blumenschmuck im Abendlicht', 'Die Festtafel im Abendlicht'],
+    foyer: ['vernissage-im-foyer', 'Gäste im farbig beleuchteten Foyer bei einer Abendveranstaltung', 'Ein Abend im Foyer der Kunsthalle'],
+    musik: ['musik-am-abend', 'Musikprogramm bei einer Abendveranstaltung im Café', 'Musik am Abend im Café']
+  };
+  const occasionPictures = {
+    hochzeit: 'tafel', geburtstag: 'tafel', jubilaeum: 'empfang', firmenfeier: 'foyer',
+    kongress: 'foyer', empfang: 'empfang', musik: 'musik', anderes: 'empfang'
+  };
+  const occasionNames = Object.fromEntries(Array.from(occasions.querySelectorAll('input'), radio => [
+    radio.value, radio.labels[0].textContent.trim()
+  ]));
 
   let direct = false;
   let engaged = false;
@@ -32,8 +49,40 @@
     const time = String(Math.floor(halfHour / 2)).padStart(2, '0') + (halfHour % 2 ? ':30' : ':00');
     fields.time.add(new Option(time + ' Uhr', time));
   }
-  const initialType = new URLSearchParams(location.search).get('art');
+  const query = new URLSearchParams(location.search);
+  const initialType = query.get('art');
   if (Object.hasOwn(variants, initialType)) fields.type.value = initialType;
+  if (initialType === 'feier') {
+    const occasion = query.get('anlass');
+    if (Object.hasOwn(occasionNames, occasion)) fields.occasion.value = occasion;
+    const guests = query.get('gaeste') || '';
+    if (/^[1-9]\d{0,3}$/.test(guests)) fields.guests.value = guests;
+    fields.date.value = query.get('datum') || '';
+    fields.eventTime.value = query.get('uhrzeit') || '';
+  }
+
+  function updateEventDetails() {
+    if (fields.type.value !== 'feier') return;
+    const occasion = fields.occasion.value;
+    const photo = pictures[occasionPictures[occasion] || 'empfang'];
+    const image = eventPhoto.querySelector('img');
+    const source = 'assets/media/' + photo[0] + '.webp';
+    if (image.getAttribute('src') !== source) {
+      image.src = source;
+      image.alt = photo[1];
+      eventPhoto.querySelector('figcaption').textContent = photo[2];
+    }
+
+    const details = [];
+    if (occasion) details.push(occasionNames[occasion]);
+    if (fields.guests.value && fields.guests.validity.valid) {
+      details.push(fields.guests.value + (fields.guests.value === '1' ? ' Person' : ' Personen'));
+    }
+    if (fields.date.value && fields.date.validity.valid) details.push(fields.date.value.split('-').reverse().join('.'));
+    if (fields.eventTime.value && fields.eventTime.validity.valid) details.push(fields.eventTime.value + ' Uhr');
+    summary.textContent = details.join(' · ');
+    summary.hidden = !details.length;
+  }
 
   function updateType() {
     const type = fields.type.value;
@@ -44,7 +93,16 @@
     document.getElementById('booking-brochure').hidden = !['feier', 'bankett'].includes(type);
     const isTable = type === 'tisch';
     const event = type === 'feier';
-    const enabled = { date: isTable || event, time: isTable, guests: isTable || event, value: type === 'gutschein' };
+    document.getElementById('booking-kicker').textContent = event ? 'Veranstaltungsanfrage · Baden-Baden' : 'Reservierung & Kontakt';
+    document.getElementById('booking-details').hidden = !(isTable || event);
+    document.getElementById('booking-details-title').textContent = event ? 'Ihr Wunschtermin' : 'Ihr Besuch';
+    document.getElementById('booking-event-hint').hidden = !event;
+    document.getElementById('booking-guests-label').textContent = event ? 'Gästezahl (ca.)' : 'Personenzahl';
+    occasions.hidden = !event;
+    occasions.disabled = !event;
+    eventPhoto.hidden = !event;
+    summary.hidden = true;
+    const enabled = { date: isTable || event, time: isTable, eventTime: event, guests: isTable || event, value: type === 'gutschein' };
 
     for (const [name, visible] of Object.entries(enabled)) {
       const field = fields[name];
@@ -53,9 +111,8 @@
       field.required = visible && isTable;
       field.setCustomValidity('');
     }
-    form.querySelector('[data-optional-date]').hidden = !event;
-    form.querySelector('[data-optional-guests]').hidden = !event;
     refreshTime();
+    updateEventDetails();
   }
 
   function refreshTime() {
@@ -70,6 +127,8 @@
     for (const option of fields.time.options) {
       option.disabled = Boolean(isTable && option.value && date === today && option.value <= now);
     }
+    const pastEvent = fields.type.value === 'feier' && date === today && fields.eventTime.value && fields.eventTime.value <= now;
+    fields.eventTime.setCustomValidity(pastEvent ? 'Bitte wählen Sie eine Uhrzeit, die noch bevorsteht.' : '');
     const past = fields.time.selectedOptions[0]?.disabled;
     fields.time.setCustomValidity(isTable && past ? 'Bitte wählen Sie eine Uhrzeit, die noch bevorsteht.' : '');
   }
@@ -81,16 +140,22 @@
   }
 
   function payload() {
-    return Object.fromEntries(Array.from(new FormData(form), ([key, value]) => [key, value.trim()]));
+    const data = Object.fromEntries(Array.from(new FormData(form), ([key, value]) => [key, value.trim()]));
+    if (data.type === 'feier') {
+      data.time = data.eventTime;
+      delete data.eventTime;
+    }
+    return data;
   }
 
   function buildAlternative(data) {
     const subject = variants[data.type][2] + ' · Café Kunsthalle';
     const lines = [subject, '', 'Name: ' + data.name, 'E-Mail: ' + data.email];
     if (data.phone) lines.push('Telefon: ' + data.phone);
+    if (data.occasion) lines.push('Anlass: ' + occasionNames[data.occasion]);
     if (data.date) lines.push('Wunschdatum: ' + data.date.split('-').reverse().join('.'));
     if (data.time) lines.push('Uhrzeit: ' + data.time + ' Uhr');
-    if (data.guests) lines.push('Personenzahl: ' + data.guests);
+    if (data.guests) lines.push((data.type === 'feier' ? 'Gästezahl (ca.): ' : 'Personenzahl: ') + data.guests);
     if (data.value) lines.push('Gewünschter Gutscheinwert: ' + data.value + ' €');
     if (data.message) lines.push('', data.message);
     const body = lines.join('\r\n');
@@ -118,8 +183,10 @@
   }
 
   fields.type.addEventListener('change', () => {
+    clearFeedback();
     updateType();
     const url = new URL(location.href);
+    for (const key of ['anlass', 'gaeste', 'datum', 'uhrzeit']) url.searchParams.delete(key);
     if (fields.type.value === 'tisch') url.searchParams.delete('art');
     else url.searchParams.set('art', fields.type.value);
     history.replaceState(null, '', url);
@@ -128,6 +195,7 @@
     clearFeedback();
     fields.namedItem('name').setCustomValidity('');
     refreshTime();
+    updateEventDetails();
   });
   window.addEventListener('focus', refreshTime);
 

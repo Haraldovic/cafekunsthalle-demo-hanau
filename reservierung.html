@@ -1,12 +1,16 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f5ed"><title>Reservieren &amp; Anfragen · Café Kunsthalle Baden-Baden</title><meta name="description" content="Fragen Sie Ihren Tisch oder Ihre Veranstaltung im Café Kunsthalle Baden-Baden an."><meta property="og:title" content="Reservieren &amp; Anfragen · Café Kunsthalle Baden-Baden"><meta property="og:description" content="Fragen Sie Ihren Tisch oder Ihre Veranstaltung im Café Kunsthalle Baden-Baden an."><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:image" content="https://cafe-kunsthalle.de/assets/media/terrasse-kunsthalle-1280.webp"><link rel="icon" href="assets/media/logo-kunsthalle.png"><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/booking.css"><script defer src="assets/js/booking.js"></script><script defer src="assets/js/main.js"></script></head>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f5ed"><title>Tisch oder Veranstaltung anfragen | Café Kunsthalle Baden-Baden</title><link rel="canonical" href="https://cafe-kunsthalle.de/reservierung.html"><meta property="og:url" content="https://cafe-kunsthalle.de/reservierung.html"><meta name="description" content="Fragen Sie Ihren Tisch oder Ihre Veranstaltung im Café Kunsthalle Baden-Baden an."><meta property="og:title" content="Tisch oder Veranstaltung anfragen | Café Kunsthalle Baden-Baden"><meta property="og:description" content="Fragen Sie Ihren Tisch oder Ihre Veranstaltung im Café Kunsthalle Baden-Baden an."><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:image" content="https://cafe-kunsthalle.de/assets/media/terrasse-kunsthalle-1280.webp"><link rel="icon" href="assets/media/logo-kunsthalle.png"><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/booking.css"><script defer src="assets/js/booking.js"></script><script defer src="assets/js/main.js"></script></head>
 <body><a class="skip" href="#inhalt">Zum Inhalt</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Café Kunsthalle – Startseite"><img src="assets/media/logo-kunsthalle.png" width="48" height="58" alt=""><span>Café Kunsthalle<small>Baden-Baden</small></span></a><nav id="site-nav" class="desktop-nav" aria-label="Hauptnavigation"><a href="das-cafe.html">Das Café</a><a href="speisekarte.html">Speisekarte</a><a href="feiern.html">Feiern &amp; Kongress</a><a href="art-now.html">Kunst im Café</a><div class="nav-more"><a href="abends.html">Abends im Museum</a><a href="impressionen.html">Impressionen</a><a href="gutscheine.html">Gutscheine</a></div></nav><div class="header-actions"><a class="btn primary header-cta" href="reservierung.html" aria-current="page">Tisch anfragen</a><button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menü öffnen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg><span>Menü</span></button></div></div></header><main id="inhalt"><section class="booking" aria-labelledby="booking-title">
   <div class="booking-shell">
     <div class="booking-intro">
-      <p class="booking-kicker">Reservierung &amp; Kontakt</p>
+      <p class="booking-kicker" id="booking-kicker">Reservierung &amp; Kontakt</p>
       <h1 id="booking-title">Ein Tisch für Sie.</h1>
       <p class="booking-lead" id="booking-lead">Für Ihren Besuch im Café können Sie hier einen Tisch anfragen. Unser Team bestätigt Ihnen den Termin persönlich.</p>
       <a class="booking-textlink" id="booking-brochure" href="assets/media/bankettmappe.pdf" hidden>Bankettmappe ansehen (PDF)&nbsp;↗</a>
+      <figure class="booking-photo" id="booking-photo" hidden>
+        <img width="600" height="441" loading="lazy" src="assets/media/empfang-glaeser.webp" alt="Sektgläser und Blumen für einen Empfang auf der Terrasse">
+        <figcaption>Ein Empfang auf der Terrasse</figcaption>
+      </figure>
       <aside class="booking-contact" aria-label="Direkter Kontakt zum Café">
         <h2>Direkt im Café</h2>
         <a href="tel:+497221392000">07221 392000</a>
@@ -27,35 +31,63 @@
               <option value="gutschein">Gutschein anfragen</option>
             </select>
           </label>
-          <label data-field="date">Wunschdatum <span data-optional-date hidden>(optional)</span>
-            <input type="date" name="date" required>
-          </label>
-          <label data-field="time">Uhrzeit
-            <select name="time" required>
-              <option value="">Bitte wählen</option>
-            </select>
-          </label>
-          <label data-field="guests">Personenzahl <span data-optional-guests hidden>(optional)</span>
-            <input type="number" name="guests" min="1" max="9999" step="1" inputmode="numeric" required>
-          </label>
-          <label data-field="value" hidden>Gewünschter Wert in € <span>(optional)</span>
+          <fieldset class="booking-all occasion" id="booking-occasion" hidden disabled>
+            <legend>Was möchten Sie feiern?</legend>
+            <div class="occasion-options">
+              <label><input type="radio" name="occasion" value="hochzeit" required><span>Hochzeit</span></label>
+              <label><input type="radio" name="occasion" value="geburtstag"><span>Geburtstag</span></label>
+              <label><input type="radio" name="occasion" value="jubilaeum"><span>Jubiläum</span></label>
+              <label><input type="radio" name="occasion" value="firmenfeier"><span>Firmenfeier</span></label>
+              <label><input type="radio" name="occasion" value="kongress"><span>Kongress</span></label>
+              <label><input type="radio" name="occasion" value="empfang"><span>Empfang</span></label>
+              <label><input type="radio" name="occasion" value="musik"><span>Musik &amp; Tanz</span></label>
+              <label><input type="radio" name="occasion" value="anderes"><span>Anderer Anlass</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="booking-all booking-details" id="booking-details">
+            <legend id="booking-details-title">Ihr Besuch</legend>
+            <p class="booking-help" id="booking-event-hint" hidden>Gästezahl, Datum und Beginn dürfen noch offen sein. Eine erste Schätzung hilft uns bei der Planung.</p>
+            <div class="booking-grid booking-schedule">
+              <label data-field="guests"><span id="booking-guests-label">Personenzahl</span>
+                <input type="number" name="guests" min="1" max="9999" step="1" inputmode="numeric" required>
+              </label>
+              <label data-field="date">Wunschdatum
+                <input type="date" name="date" required>
+              </label>
+              <label data-field="time">Uhrzeit
+                <select name="time" required>
+                  <option value="">Bitte wählen</option>
+                </select>
+              </label>
+              <label data-field="eventTime" hidden>Beginn
+                <input type="time" name="eventTime" disabled>
+              </label>
+            </div>
+            <p class="booking-summary" id="booking-summary" hidden></p>
+          </fieldset>
+          <label data-field="value" class="booking-all" hidden>Gewünschter Wert in € <span>(optional)</span>
             <input type="number" name="value" min="1" max="99999" step="1" inputmode="numeric" disabled>
           </label>
-          <label class="booking-all">Ihr Name
-            <input type="text" name="name" autocomplete="name" maxlength="120" required>
-          </label>
-          <label>E-Mail
-            <input type="email" name="email" autocomplete="email" maxlength="254" required>
-          </label>
-          <label>Telefon <span>(optional)</span>
-            <input type="tel" name="phone" autocomplete="tel" maxlength="45">
-          </label>
-          <label class="booking-all"><span id="booking-note-label">Wünsche zum Besuch</span> <span>(optional)</span>
-            <textarea name="message" maxlength="1800" rows="3"></textarea>
-          </label>
+          <fieldset class="booking-all booking-details booking-contact-fields">
+            <legend>Ihre Kontaktdaten</legend>
+            <div class="booking-grid">
+              <label class="booking-all">Ihr Name
+                <input type="text" name="name" autocomplete="name" maxlength="120" required>
+              </label>
+              <label>E-Mail
+                <input type="email" name="email" autocomplete="email" maxlength="254" required>
+              </label>
+              <label>Telefon <span>(optional)</span>
+                <input type="tel" name="phone" autocomplete="tel" maxlength="45">
+              </label>
+              <label class="booking-all"><span id="booking-note-label">Wünsche zum Besuch</span> <span>(optional)</span>
+                <textarea name="message" maxlength="1800" rows="3"></textarea>
+              </label>
+            </div>
+          </fieldset>
         </div>
         <p class="booking-policy">Wir nutzen Ihre Angaben zur Bearbeitung Ihrer Anfrage. <a href="datenschutz.html">Datenschutzhinweise</a></p>
-        <button class="booking-submit" type="submit"><span id="booking-submit-label">E-Mail vorbereiten</span><span aria-hidden="true">↗</span></button>
+        <button class="booking-submit" type="submit"><span id="booking-submit-label">E-Mail vorbereiten</span><span aria-hidden="true">→</span></button>
         <p class="booking-method" id="booking-method">Die Nachricht wird in Ihrem E-Mail-Programm vorbereitet. Dort können Sie sie prüfen und versenden.</p>
       </form>
       <div id="booking-status" class="booking-status" role="status" aria-live="polite" tabindex="-1"></div>

@@ -92,6 +92,21 @@ $lines = [$subjects[$type], '', 'Name: ' . $name, 'E-Mail: ' . $email];
 if ($phone !== '') {
     $lines[] = 'Telefon: ' . $phone;
 }
+if ($type === 'feier') {
+    $occasions = [
+        'hochzeit' => 'Hochzeit', 'geburtstag' => 'Geburtstag', 'jubilaeum' => 'Jubiläum',
+        'firmenfeier' => 'Firmenfeier', 'kongress' => 'Kongress', 'empfang' => 'Empfang',
+        'musik' => 'Musik & Tanz', 'anderes' => 'Anderer Anlass',
+    ];
+    $occasion = field($data, 'occasion', 20);
+    // Allow requests from cached versions of the form which have no occasion field.
+    if ($occasion !== '') {
+        if (!isset($occasions[$occasion])) {
+            rejectInput('Bitte wählen Sie einen Anlass aus der Liste.');
+        }
+        $lines[] = 'Anlass: ' . $occasions[$occasion];
+    }
+}
 if ($type === 'tisch' || $type === 'feier') {
     $date = field($data, 'date', 10);
     $guests = field($data, 'guests', 4);
@@ -103,21 +118,26 @@ if ($type === 'tisch' || $type === 'feier') {
         }
         $lines[] = 'Wunschdatum: ' . $when->format('d.m.Y');
     }
+    $time = field($data, 'time', 5);
+    $timeHasPassed = $date === $now->format('Y-m-d') && $time <= $now->format('H:i');
     if ($type === 'tisch') {
-        $time = field($data, 'time', 5);
         if ($when->format('N') === '1') {
             rejectInput('Montags ist das Café geschlossen. Bitte wählen Sie Dienstag bis Sonntag.');
         }
-        if (!preg_match('/^1[0-7]:(00|30)$/D', $time) || ($date === $now->format('Y-m-d') && $time <= $now->format('H:i'))) {
+        if (!preg_match('/^1[0-7]:(00|30)$/D', $time) || $timeHasPassed) {
             rejectInput('Bitte wählen Sie eine noch bevorstehende Uhrzeit zwischen 10 und 17.30 Uhr.');
         }
+    } elseif ($time !== '' && (!preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/D', $time) || $timeHasPassed)) {
+        rejectInput('Bitte geben Sie eine gültige Uhrzeit für Ihre Veranstaltung ein.');
+    }
+    if ($time !== '') {
         $lines[] = 'Uhrzeit: ' . $time . ' Uhr';
     }
     if ($type === 'tisch' || $guests !== '') {
         if (!preg_match('/^[1-9]\d{0,3}$/D', $guests)) {
             rejectInput('Bitte geben Sie eine gültige Personenzahl ein.');
         }
-        $lines[] = 'Personenzahl: ' . $guests;
+        $lines[] = ($type === 'feier' ? 'Gästezahl (ca.): ' : 'Personenzahl: ') . $guests;
     }
 }
 if ($type === 'gutschein') {
