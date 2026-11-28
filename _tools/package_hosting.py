@@ -62,6 +62,15 @@ def content_for_host(path):
         if data.count(PREVIEW_META) != 1:
             raise ValueError(f"Missing or duplicate preview robots tag in {path}")
         data = data.replace(PREVIEW_META, b"", 1)
+    if path == ROOT / "datenschutz.html":
+        start = b"<!-- hosting-info:start -->"
+        end = b"<!-- hosting-info:end -->"
+        if data.count(start) != 1 or data.count(end) != 1 or data.index(start) > data.index(end):
+            raise ValueError("Expected one marked hosting section in datenschutz.html")
+        hosting = (ROOT / "_tools" / "datenschutz-hosting.html").read_bytes().strip()
+        if not hosting:
+            raise ValueError("The hosting privacy notice is empty")
+        data = data[:data.index(start)] + hosting + data[data.index(end) + len(end):]
     return data
 
 
