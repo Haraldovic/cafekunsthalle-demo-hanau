@@ -11,7 +11,6 @@
   padding-block: clamp(2.75rem, 4.1vw, 5.5rem);
 }
 .mast-copy { position: relative; z-index: 1; }
-.mast-copy .eyebrow { margin-bottom: clamp(17px, 2vw, 31px); }
 .mast-copy h1 {
   font-size: clamp(5.3rem, 8.1vw, 8.8rem);
   line-height: .85;
@@ -33,6 +32,16 @@
   margin-top: clamp(15px, 1.9vw, 30px);
 }
 .mast-actions .btn { padding-inline: clamp(14px, 1.65vw, 24px); }
+.mast-actions .btn.primary {
+  background: #f28e32;
+  border-color: #f28e32;
+  color: #2c261c;
+}
+.mast-actions .btn.primary:is(:hover,:focus-visible) {
+  background: #ff9f47;
+  border-color: #c66d24;
+}
+
 .mast-link {
   display: inline-flex;
   align-items: center;
@@ -93,7 +102,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #f4ce94;
+  color: #ffad64;
   font-size: .88rem;
   font-weight: 650;
   line-height: 1.35;
@@ -194,21 +203,13 @@
 @media (max-width: 700px) {
   .mast-layout {
     grid-template-columns: minmax(0,1fr);
-    grid-template-areas: "eyebrow" "name" "drawing" "intro" "actions";
+    grid-template-areas: "name" "drawing" "intro" "actions";
     justify-items: center;
     row-gap: 0;
     padding-block: clamp(20px,5.4vw,32px) 24px;
     text-align: center;
   }
   .mast-copy { display: contents; }
-  .mast-copy .eyebrow {
-    grid-area: eyebrow;
-    margin-bottom: 8px;
-    color: #475748;
-    font-size: .72rem;
-    letter-spacing: .1em;
-  }
-  .mast-copy .marked::before { display: none; }
   .mast-copy h1 {
     grid-area: name;
     font-size: clamp(2.7rem, 14.2vw, 5.6rem);
@@ -300,7 +301,7 @@
   font-size: clamp(2.5rem, 4.5vw, 5.3rem);
   line-height: 1.03;
 }
-.menu-feature-copy h2 em { color: #486048; }
+.menu-feature-copy h2 em { color: #974415; }
 .menu-feature-copy > p:not(.eyebrow) { max-width: 46ch; color: #455548; }
 .menu-feature-copy .dish-price {
   margin-block: .75rem .15rem;
@@ -309,6 +310,7 @@
 }
 .menu-feature-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .menu-feature figure { padding: 7px; border: 1px solid #bebfaf; }
+.menu-feature figure a { display: block; }
 .menu-feature img { width: 100%; aspect-ratio: 1.85; object-fit: cover; }
 @media (max-width: 700px) {
   .menu-feature-inner { grid-template-columns: 1fr; gap: 16px; }

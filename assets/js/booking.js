@@ -52,6 +52,12 @@
   const query = new URLSearchParams(location.search);
   const initialType = query.get('art');
   if (Object.hasOwn(variants, initialType)) fields.type.value = initialType;
+  if (initialType === 'gutschein') {
+    const amount = Number(query.get('wert'));
+    if (Number.isInteger(amount) && amount >= 1 && amount <= 99999) {
+      fields.namedItem('value').value = String(amount);
+    }
+  }
   if (initialType === 'feier') {
     const occasion = query.get('anlass');
     if (Object.hasOwn(occasionNames, occasion)) fields.occasion.value = occasion;
@@ -186,7 +192,7 @@
     clearFeedback();
     updateType();
     const url = new URL(location.href);
-    for (const key of ['anlass', 'gaeste', 'datum', 'uhrzeit']) url.searchParams.delete(key);
+    for (const key of ['anlass', 'gaeste', 'datum', 'uhrzeit', 'wert']) url.searchParams.delete(key);
     if (fields.type.value === 'tisch') url.searchParams.delete('art');
     else url.searchParams.set('art', fields.type.value);
     history.replaceState(null, '', url);
