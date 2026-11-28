@@ -1,173 +1,102 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="format-detection" content="telephone=no">
-<title>Reservierung & Kontakt — Café Kunsthalle Baden-Baden</title>
-<meta name="description" content="Reservieren Sie Ihren Tisch im Café Kunsthalle Baden-Baden — telefonisch, per E-Mail oder über unser Anfrageformular. Lichtentaler Allee 8A.">
-<meta property="og:title" content="Reservierung & Kontakt — Café Kunsthalle Baden-Baden">
-<meta property="og:description" content="Reservieren Sie Ihren Tisch im Café Kunsthalle Baden-Baden — telefonisch, per E-Mail oder über unser Anfrageformular. Lichtentaler Allee 8A.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="de_DE">
-<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
-<link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-<div class="loader" id="loader"><div class="loader-mark"><img src="assets/img/logo.svg" alt=""><span>Café Kunsthalle</span></div></div>
-<header class="nav" id="nav" data-threshold="0.3">
-  <div class="nav-in">
-    <a href="index.html" class="logo" aria-label="Café Kunsthalle — Startseite">
-      <img src="assets/img/logo.svg" alt="Café Kunsthalle Logo">
-      <span class="logo-type">Café <i>Kunsthalle</i></span>
-    </a>
-    <nav class="nav-links" aria-label="Hauptnavigation">
-      <a href="das-cafe.html">Das Café</a>
-      <a href="ueber-uns.html">Über uns</a>
-      <a href="speisekarte.html">Speisekarte</a>
-      <a href="feiern.html">Feiern</a>
-      <a href="reservierung.html" class="nav-cta">Reservieren</a>
-    </nav>
-    <button class="burger" id="bg" aria-label="Menü" onclick="mNav()"><span></span><span></span><span></span></button>
-  </div>
-</header>
-
-<div class="m-nav" id="mn">
-  <a href="index.html" onclick="mNav()">Startseite <small>01</small></a>
-  <a href="das-cafe.html" onclick="mNav()">Das Café <small>02</small></a>
-  <a href="ueber-uns.html" onclick="mNav()">Über uns <small>03</small></a>
-  <a href="speisekarte.html" onclick="mNav()">Speisekarte <small>04</small></a>
-  <a href="feiern.html" onclick="mNav()">Feiern <small>05</small></a>
-  <a href="reservierung.html" onclick="mNav()" style="color:var(--gold-deep)">Reservieren <small>→</small></a>
-</div>
-<section class="page-hero">
-  <div class="hero-img"><img class="px" src="assets/img/gastgeber.jpg" alt="Die Gastgeber des Café Kunsthalle" fetchpriority="high"></div>
-  <div class="hero-content wrap" style="max-width:1440px;margin:0 auto;position:relative;z-index:2">
-    <div class="crumb"><a href="index.html">Startseite</a> <span>→</span> Reservierung</div>
-    <h1>Wir freuen uns <em>auf Sie.</em></h1>
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f5ed"><title>Tisch oder Veranstaltung anfragen | Café Kunsthalle Baden-Baden</title><link rel="canonical" href="https://cafe-kunsthalle.de/reservierung.html"><meta property="og:url" content="https://cafe-kunsthalle.de/reservierung.html"><meta name="description" content="Fragen Sie Ihren Tisch oder Ihre Veranstaltung im Café Kunsthalle Baden-Baden an."><meta property="og:title" content="Tisch oder Veranstaltung anfragen | Café Kunsthalle Baden-Baden"><meta property="og:description" content="Fragen Sie Ihren Tisch oder Ihre Veranstaltung im Café Kunsthalle Baden-Baden an."><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:image" content="https://cafe-kunsthalle.de/assets/media/terrasse-kunsthalle-1280.webp"><link rel="icon" href="assets/media/logo-kunsthalle.png"><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/booking.css"><script defer src="assets/js/booking.js"></script><script defer src="assets/js/main.js"></script></head>
+<body><a class="skip" href="#inhalt">Zum Inhalt</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Café Kunsthalle – Startseite"><img src="assets/media/logo-kunsthalle.png" width="48" height="58" alt=""><span>Café Kunsthalle<small>Baden-Baden</small></span></a><nav id="site-nav" class="desktop-nav" aria-label="Hauptnavigation"><a href="das-cafe.html">Das Café</a><a href="speisekarte.html">Speisekarte</a><a href="feiern.html">Feiern &amp; Kongress</a><a href="art-now.html">Kunst im Café</a><div class="nav-more"><a href="abends.html">Abends im Museum</a><a href="impressionen.html">Impressionen</a><a href="gutscheine.html">Gutscheine</a></div></nav><div class="header-actions"><a class="btn primary header-cta" href="reservierung.html" aria-current="page">Tisch anfragen</a><button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menü öffnen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg><span>Menü</span></button></div></div></header><main id="inhalt"><section class="booking" aria-labelledby="booking-title">
+  <div class="booking-shell">
+    <div class="booking-intro">
+      <p class="booking-kicker" id="booking-kicker">Reservierung &amp; Kontakt</p>
+      <h1 id="booking-title">Ein Tisch für Sie.</h1>
+      <p class="booking-lead" id="booking-lead">Für Ihren Besuch im Café können Sie hier einen Tisch anfragen. Unser Team bestätigt Ihnen den Termin persönlich.</p>
+      <a class="booking-textlink" id="booking-brochure" href="assets/media/bankettmappe.pdf" hidden>Bankettmappe ansehen (PDF)&nbsp;↗</a>
+      <figure class="booking-photo" id="booking-photo" hidden>
+        <img width="600" height="441" loading="lazy" src="assets/media/empfang-glaeser.webp" alt="Sektgläser und Blumen für einen Empfang auf der Terrasse">
+        <figcaption>Ein Empfang auf der Terrasse</figcaption>
+      </figure>
+      <aside class="booking-contact" aria-label="Direkter Kontakt zum Café">
+        <h2>Direkt im Café</h2>
+        <a href="tel:+497221392000">07221 392000</a>
+        <a href="mailto:info@cafe-kunsthalle.de">info@cafe-kunsthalle.de</a>
+        <p>Dienstag bis Sonntag<br>10 bis 18 Uhr</p>
+        <a class="booking-textlink" href="https://wa.me/491734045678" rel="external noopener">Kontakt über WhatsApp&nbsp;↗</a>
+      </aside>
+    </div>
+    <div class="booking-panel">
+      <noscript><h2>Ihre Anfrage</h2><p>Für einen Tisch, eine Feier, die Bankettmappe oder einen Gutschein erreichen Sie uns telefonisch unter <a href="tel:+497221392000">07221 392000</a> oder per <a href="mailto:info@cafe-kunsthalle.de">E-Mail</a>.</p></noscript>
+      <form id="booking-form" hidden>
+        <div class="booking-grid">
+          <label class="booking-all">Ihr Anliegen
+            <select name="type">
+              <option value="tisch">Tischreservierung</option>
+              <option value="feier">Feier oder Veranstaltung</option>
+              <option value="bankett">Frage zur Bankettmappe</option>
+              <option value="gutschein">Gutschein anfragen</option>
+            </select>
+          </label>
+          <fieldset class="booking-all occasion" id="booking-occasion" hidden disabled>
+            <legend>Was möchten Sie feiern?</legend>
+            <div class="occasion-options">
+              <label><input type="radio" name="occasion" value="hochzeit" required><span>Hochzeit</span></label>
+              <label><input type="radio" name="occasion" value="geburtstag"><span>Geburtstag</span></label>
+              <label><input type="radio" name="occasion" value="jubilaeum"><span>Jubiläum</span></label>
+              <label><input type="radio" name="occasion" value="firmenfeier"><span>Firmenfeier</span></label>
+              <label><input type="radio" name="occasion" value="kongress"><span>Kongress</span></label>
+              <label><input type="radio" name="occasion" value="empfang"><span>Empfang</span></label>
+              <label><input type="radio" name="occasion" value="musik"><span>Musik &amp; Tanz</span></label>
+              <label><input type="radio" name="occasion" value="anderes"><span>Anderer Anlass</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="booking-all booking-details" id="booking-details">
+            <legend id="booking-details-title">Ihr Besuch</legend>
+            <p class="booking-help" id="booking-event-hint" hidden>Gästezahl, Datum und Beginn dürfen noch offen sein. Eine erste Schätzung hilft uns bei der Planung.</p>
+            <div class="booking-grid booking-schedule">
+              <label data-field="guests"><span id="booking-guests-label">Personenzahl</span>
+                <input type="number" name="guests" min="1" max="9999" step="1" inputmode="numeric" required>
+              </label>
+              <label data-field="date">Wunschdatum
+                <input type="date" name="date" required>
+              </label>
+              <label data-field="time">Uhrzeit
+                <select name="time" required>
+                  <option value="">Bitte wählen</option>
+                </select>
+              </label>
+              <label data-field="eventTime" hidden>Beginn
+                <input type="time" name="eventTime" disabled>
+              </label>
+            </div>
+            <p class="booking-summary" id="booking-summary" hidden></p>
+          </fieldset>
+          <label data-field="value" class="booking-all" hidden>Gewünschter Wert in € <span>(optional)</span>
+            <input type="number" name="value" min="1" max="99999" step="1" inputmode="numeric" disabled>
+          </label>
+          <fieldset class="booking-all booking-details booking-contact-fields">
+            <legend>Ihre Kontaktdaten</legend>
+            <div class="booking-grid">
+              <label class="booking-all">Ihr Name
+                <input type="text" name="name" autocomplete="name" maxlength="120" required>
+              </label>
+              <label>E-Mail
+                <input type="email" name="email" autocomplete="email" maxlength="254" required>
+              </label>
+              <label>Telefon <span>(optional)</span>
+                <input type="tel" name="phone" autocomplete="tel" maxlength="45">
+              </label>
+              <label class="booking-all"><span id="booking-note-label">Wünsche zum Besuch</span> <span>(optional)</span>
+                <textarea name="message" maxlength="1800" rows="3"></textarea>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+        <p class="booking-policy">Wir nutzen Ihre Angaben zur Bearbeitung Ihrer Anfrage. <a href="datenschutz.html">Datenschutzhinweise</a></p>
+        <button class="booking-submit" type="submit"><span id="booking-submit-label">E-Mail vorbereiten</span><span aria-hidden="true">→</span></button>
+        <p class="booking-method" id="booking-method">Die Nachricht wird in Ihrem E-Mail-Programm vorbereitet. Dort können Sie sie prüfen und versenden.</p>
+      </form>
+      <div id="booking-status" class="booking-status" role="status" aria-live="polite" tabindex="-1"></div>
+      <div id="booking-fallback" class="booking-alternatives" hidden>
+        <a id="booking-email" class="booking-textlink" href="mailto:info@cafe-kunsthalle.de">E-Mail-Programm öffnen&nbsp;↗</a>
+        <details><summary>Nachricht zum Kopieren</summary><p>Senden Sie diesen Text an <a href="mailto:info@cafe-kunsthalle.de">info@cafe-kunsthalle.de</a>.</p><textarea id="booking-copy" aria-label="Nachricht zum Kopieren" readonly rows="7"></textarea></details>
+      </div>
+      <a id="booking-new" class="booking-textlink" href="reservierung.html" hidden>Weitere Anfrage stellen&nbsp;→</a>
+    </div>
   </div>
 </section>
-<section class="block res">
-  <div class="wrap">
-    <div class="res-grid">
-      <div class="res-side rv">
-        <div class="eyebrow"><span class="num">01</span> Kontakt</div>
-        <h2 class="serif">Direkt <em>erreichen.</em></h2>
-        <p>Für Gruppen ab zehn Personen und besondere Anlässe empfehlen wir eine Reservierung. Rufen Sie uns an oder senden Sie eine Anfrage — wir melden uns persönlich bei Ihnen.</p>
-        <div class="res-lines">
-          <a href="tel:+497221392000"><small>Festnetz</small><b>07221 392 000</b></a>
-          <a href="tel:+491734045678"><small>Inhaber</small><b>0173 4045678</b></a>
-          <a href="tel:+491734269142"><small>Inhaberin</small><b>0173 4269 142</b></a>
-          <a href="mailto:info@cafe-kunsthalle.de"><small>E-Mail</small><b>info@cafe-kunsthalle.de</b></a>
-          <div class="row"><small>Adresse</small><b>Lichtentaler Allee 8A<br>76530 Baden-Baden</b></div>
-          <div class="row"><small>Öffnungszeiten</small><b>Di – So · 10 bis 18 Uhr</b></div>
-        </div>
-      </div>
-
-      <div class="res-card rv" data-d="1">
-        <h3>Anfrage senden</h3>
-        <p>Unverbindlich — wir bestätigen Ihre Reservierung persönlich.</p>
-        <div class="fg" id="rf">
-          <div class="ff"><label for="n1">Name</label><input type="text" id="n1" autocomplete="name" placeholder="Ihr Name"></div>
-          <div class="ff"><label for="n2">Telefon</label><input type="tel" id="n2" autocomplete="tel" placeholder="Für Rückfragen"></div>
-          <div class="ff"><label for="n3">E-Mail</label><input type="email" id="n3" autocomplete="email" placeholder="ihre@mail.de"></div>
-          <div class="ff"><label for="n4">Personen</label>
-            <select id="n4">
-              <option>2 Personen</option><option>1 Person</option><option>3 Personen</option><option>4 Personen</option>
-              <option>5 – 9 Personen</option><option>10+ Personen / Feier</option>
-            </select>
-          </div>
-          <div class="ff"><label for="n5">Datum</label><input type="date" id="n5"></div>
-          <div class="ff"><label for="n6">Uhrzeit</label>
-            <select id="n6">
-              <option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option>
-              <option>12:00</option><option selected>12:30</option><option>13:00</option><option>13:30</option>
-              <option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option>
-              <option>16:00</option><option>16:30</option><option>17:00</option>
-            </select>
-          </div>
-          <div class="ff w"><label for="n7">Ihre Nachricht <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink-3)">(optional)</span></label><textarea id="n7" placeholder="Anlass, Sonderwünsche, Allergien …"></textarea></div>
-        </div>
-        <div class="res-send">
-          <button class="btn btn-dark" onclick="sendRes()">Per WhatsApp anfragen <span class="a">→</span></button>
-          <p>Ihre Anfrage wird direkt per WhatsApp an uns übermittelt — WhatsApp öffnet sich mit der fertigen Nachricht.</p>
-        </div>
-        <div class="res-ok" id="ok">Vielen Dank! WhatsApp hat sich mit Ihrer Anfrage geöffnet — senden Sie die Nachricht einfach ab, wir melden uns persönlich bei Ihnen.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="map">
-  <div class="map-gate" id="mg">
-    <div class="eyebrow center">Anfahrt</div>
-    <h3>So finden Sie uns</h3>
-    <address>Lichtentaler Allee 8A · 76530 Baden-Baden</address>
-    <p>Zum Schutz Ihrer Daten wird die Google-Maps-Karte erst nach Ihrer Zustimmung geladen. Beim Laden werden Daten an Google übertragen.</p>
-    <button class="btn btn-dark" onclick="loadMap()">Karte laden <span class="a">→</span></button>
-  </div>
-  <iframe id="mf" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2630.222873215689!2d8.235832215850866!3d48.75854001568583!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47971f42f8baf60d%3A0xa2519bec6bc1c729!2sCafe%20Kunsthalle!5e0!3m2!1sde!2sde!4v1639650187236!5m2!1sde!2sde" title="Café Kunsthalle auf Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-</div>
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <span class="logo-type">Café <i>Kunsthalle</i></span>
-        <p>Einzigartige Verbindung von Kunst und Genuss — inmitten der Staatlichen Kunsthalle an der Lichtentaler Allee in Baden-Baden.</p>
-        <div class="socials">
-          <a href="https://www.facebook.com/CafeKunsthalleBadenBaden/" target="_blank" rel="noopener" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.397 20.997v-8.196h2.765l.411-3.209h-3.176V7.548c0-.926.258-1.56 1.587-1.56h1.684V3.127A22.336 22.336 0 0 0 14.201 3c-2.444 0-4.122 1.492-4.122 4.231v2.355H7.332v3.209h2.753v8.202h3.312z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/cafekunsthalle.badenbaden/" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-          </a>
-        </div>
-      </div>
-      <div>
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="das-cafe.html">Das Café</a></li>
-          <li><a href="ueber-uns.html">Über uns</a></li>
-          <li><a href="speisekarte.html">Speisekarte</a></li>
-          <li><a href="feiern.html">Feiern</a></li>
-          <li><a href="reservierung.html">Reservieren</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Feiern</h4>
-        <ul>
-          <li><a href="feiern/hochzeiten.html">Hochzeiten</a></li>
-          <li><a href="feiern/geburtstage.html">Geburtstage</a></li>
-          <li><a href="feiern/jubilaeen.html">Jubiläen</a></li>
-          <li><a href="feiern/musik-tanz.html">Musik & Tanz</a></li>
-          <li><a href="feiern/firmenfeiern.html">Firmenfeiern</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Kontakt</h4>
-        <ul>
-          <li>Lichtentaler Allee 8A · 76530 Baden-Baden</li>
-          <li style="margin-top:12px"><i>Festnetz</i> · <a href="tel:+497221392000">07221 392 000</a></li>
-          <li><i>Inhaber</i> · <a href="tel:+491734045678">0173 4045678</a></li>
-          <li><i>Inhaberin</i> · <a href="tel:+491734269142">0173 4269 142</a></li>
-          <li style="margin-top:12px"><a href="mailto:info@cafe-kunsthalle.de">info@cafe-kunsthalle.de</a></li>
-          <li style="margin-top:12px">Di – So <i>· 10:00 – 18:00</i></li>
-          <li>Montag <i>· Ruhetag</i></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-base">
-      <span>© 2026 Café Kunsthalle · Baden-Baden</span>
-      <nav>
-        <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html">Datenschutz</a>
-      </nav>
-    </div>
-  </div>
-</footer>
-<script src="assets/js/main.js"></script>
-<a class="wa-float" href="https://wa.me/491734045678" target="_blank" rel="noopener" aria-label="Per WhatsApp kontaktieren">
-<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-</a>
-</body>
-</html>
+</main><footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><img src="assets/media/logo-kunsthalle.png" width="38" height="46" alt=""><div>Café Kunsthalle<small>Baden-Baden</small></div></div><div><h2>Entdecken</h2><a href="das-cafe.html">Das Café</a><a href="abends.html">Abends im Museum</a><a href="feiern.html">Feiern & Kongress</a><a href="art-now.html">Kunst im Café</a><a href="impressionen.html">Impressionen</a></div><div><h2>Ihr Besuch</h2><a href="speisekarte.html">Speisekarte</a><a href="reservierung.html">Tisch anfragen</a><a href="gutscheine.html">Gutscheine</a><a href="ueber-uns.html">Ihre Gastgeber</a></div><div><h2>Kontakt</h2><p>Lichtentaler Allee 8a<br>76530 Baden-Baden</p><a href="tel:+497221392000">07221 392000</a><a href="mailto:info@cafe-kunsthalle.de">info@cafe-kunsthalle.de</a></div></div><div class="container foot-base"><span>© Café Kunsthalle Baden-Baden</span><div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></div></footer></body></html>

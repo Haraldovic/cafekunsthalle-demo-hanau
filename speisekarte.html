@@ -1,187 +1,270 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="format-detection" content="telephone=no">
-<title>Speisekarte — Café Kunsthalle Baden-Baden</title>
-<meta name="description" content="Die Speisekarte des Café Kunsthalle: Frühstück, Mittagskarte, hausgemachte Kuchen und Getränke — frisch und saisonal an der Lichtentaler Allee.">
-<meta property="og:title" content="Speisekarte — Café Kunsthalle Baden-Baden">
-<meta property="og:description" content="Die Speisekarte des Café Kunsthalle: Frühstück, Mittagskarte, hausgemachte Kuchen und Getränke — frisch und saisonal an der Lichtentaler Allee.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="de_DE">
-<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
-<link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-<div class="loader" id="loader"><div class="loader-mark"><img src="assets/img/logo.svg" alt=""><span>Café Kunsthalle</span></div></div>
-<header class="nav" id="nav" data-threshold="0.3">
-  <div class="nav-in">
-    <a href="index.html" class="logo" aria-label="Café Kunsthalle — Startseite">
-      <img src="assets/img/logo.svg" alt="Café Kunsthalle Logo">
-      <span class="logo-type">Café <i>Kunsthalle</i></span>
-    </a>
-    <nav class="nav-links" aria-label="Hauptnavigation">
-      <a href="das-cafe.html">Das Café</a>
-      <a href="ueber-uns.html">Über uns</a>
-      <a href="speisekarte.html" class="active">Speisekarte</a>
-      <a href="feiern.html">Feiern</a>
-      <a href="reservierung.html" class="nav-cta">Reservieren</a>
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f5ed"><title>Speisekarte &amp; Getränkekarte | Café Kunsthalle Baden-Baden</title><link rel="canonical" href="https://cafe-kunsthalle.de/speisekarte.html"><meta property="og:url" content="https://cafe-kunsthalle.de/speisekarte.html"><meta name="description" content="Die Speisekarte des Café Kunsthalle Baden-Baden mit Preisen. Entdecken Sie das Frühstück Lichtentaler Allee, badische Gerichte, Kuchen und Weine aus Baden-Baden."><meta property="og:title" content="Speisekarte &amp; Getränkekarte | Café Kunsthalle Baden-Baden"><meta property="og:description" content="Die Speisekarte des Café Kunsthalle Baden-Baden mit Preisen. Entdecken Sie das Frühstück Lichtentaler Allee, badische Gerichte, Kuchen und Weine aus Baden-Baden."><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:image" content="https://cafe-kunsthalle.de/assets/media/prinzessinnenbrot.webp"><link rel="icon" href="assets/media/logo-kunsthalle.png"><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/menu.css"><script defer src="assets/js/main.js"></script></head>
+<body><a class="skip" href="#inhalt">Zum Inhalt</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Café Kunsthalle – Startseite"><img src="assets/media/logo-kunsthalle.png" width="48" height="58" alt=""><span>Café Kunsthalle<small>Baden-Baden</small></span></a><nav id="site-nav" class="desktop-nav" aria-label="Hauptnavigation"><a href="das-cafe.html">Das Café</a><a href="speisekarte.html" aria-current="page">Speisekarte</a><a href="feiern.html">Feiern &amp; Kongress</a><a href="art-now.html">Kunst im Café</a><div class="nav-more"><a href="abends.html">Abends im Museum</a><a href="impressionen.html">Impressionen</a><a href="gutscheine.html">Gutscheine</a></div></nav><div class="header-actions"><a class="btn primary header-cta" href="reservierung.html">Tisch anfragen</a><button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menü öffnen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg><span>Menü</span></button></div></div></header><main id="inhalt" class="menu-page">
+  <section class="menu-lead">
+    <div class="container menu-lead-grid">
+      <div class="menu-intro">
+        <p class="eyebrow marked">Café Kunsthalle · Baden-Baden</p>
+        <h1>Speisen <em>&amp; Getränke.</em></h1>
+        <p>Ein Frühstück an der Allee, badische Küche am Mittag oder ein Stück Kuchen nach der Ausstellung. Wählen Sie in Ruhe aus unseren Karten.</p>
+        <div class="menu-actions"><a class="btn primary" href="#speisen">Zur Speisekarte</a><a class="menu-inline-link" href="#getraenke">Zur Getränkekarte</a></div>
+      </div>
+      <figure class="menu-special">
+        <a href="#prinzessinnenbrot"><img src="assets/media/prinzessinnenbrot.webp" width="1440" height="791" alt="Belegte Bauernbrote mit Tomaten, frischen Kräutern und Salat an der Kuchentheke" fetchpriority="high"></a>
+        <figcaption><span>Aus unserer Küche</span><a href="#prinzessinnenbrot">Das Prinzessinnenbrot <span aria-hidden="true">↓</span></a></figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="container menu-layout" id="auswahl">
+    <nav class="menu-guide" aria-label="Sprungziele in den Karten">
+      <p>In der Karte</p>
+      <a href="#fruehstueck">Frühstück &amp; kleine Gerichte</a>
+      <a href="#regional">Aus der Region</a>
+      <a href="#kuchen">Kuchen &amp; Dessert</a>
+      <a href="#getraenke">Getränkekarte</a>
+      <a href="#karten-pdf">Karten als PDF</a>
     </nav>
-    <button class="burger" id="bg" aria-label="Menü" onclick="mNav()"><span></span><span></span><span></span></button>
-  </div>
-</header>
-
-<div class="m-nav" id="mn">
-  <a href="index.html" onclick="mNav()">Startseite <small>01</small></a>
-  <a href="das-cafe.html" onclick="mNav()">Das Café <small>02</small></a>
-  <a href="ueber-uns.html" onclick="mNav()">Über uns <small>03</small></a>
-  <a href="speisekarte.html" onclick="mNav()">Speisekarte <small>04</small></a>
-  <a href="feiern.html" onclick="mNav()">Feiern <small>05</small></a>
-  <a href="reservierung.html" onclick="mNav()" style="color:var(--gold-deep)">Reservieren <small>→</small></a>
-</div>
-<section class="page-hero">
-  <div class="hero-img"><img class="px" src="assets/img/crepes.jpg" alt="Crêpes mit Beeren aus der Backstube des Café Kunsthalle" fetchpriority="high"></div>
-  <div class="hero-content wrap" style="max-width:1440px;margin:0 auto;position:relative;z-index:2">
-    <div class="crumb"><a href="index.html">Startseite</a> <span>→</span> Speisekarte</div>
-    <h1>Frisch, saisonal, <em>hausgemacht.</em></h1>
-  </div>
+    <div class="menu-sheets">
+      <section class="menu-sheet" id="speisen" aria-labelledby="food-title">
+        <div class="menu-title"><h2 id="food-title">Speisekarte</h2><span>Oktober 2025</span></div>
+        <section id="fruehstueck" class="menu-course"><h3>Frühstück und kleine Gerichte</h3>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Frühstück „Lichtentaler Allee“<sup class="menu-codes">1,3,G,A1,A2</sup></strong><p>Schwarzwälder Schinken, Käse, Obst, Waldhonig, Konfitüre und Brot.</p></div><div class="menu-amount"><span><b>14,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Hausgemachte Tagessuppe<sup class="menu-codes">G</sup></strong><p>Fragen Sie uns, welche Suppe wir heute servieren.</p></div><div class="menu-amount"><span><b>11,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Überbackenes Schwarzwaldbrot<sup class="menu-codes">1,3,G,J</sup></strong><p>Eine große Scheibe Bauernbrot mit Schwarzwälder Schinken, Birne, roten Zwiebeln und Honig-Preiselbeersenf-Sauce.</p></div><div class="menu-amount"><span><b>10,80&nbsp;€</b></span></div></li>
+<li id="prinzessinnenbrot"><div class="menu-dish"><strong>Prinzessinnenbrot<sup class="menu-codes">1,3,C,G,J</sup></strong><p>Eine große Scheibe Bauernbrot mit hausgemachtem Kräuterfrischkäse, Tomate, Radieschen, Gurken, frischem Salat, Ei und Granatapfelkernen.</p></div><div class="menu-amount"><span><b>13,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Kunsthallen Sandwich<sup class="menu-codes">1,3,C,G,J</sup></strong><p>Toastbrot mit Hähnchenbrust, Käse, Blattsalat, Tomate, Gurke, Maischips und unseren Haussaucen.</p></div><div class="menu-amount"><span><b>15,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Kunsthallen Salat<sup class="menu-codes">1,3,C,G,J</sup></strong><p>Blattsalate mit Radieschen, Tomaten, Gurken, Zwiebeln, Rahmdressing und Hähnchenbrust.</p></div><div class="menu-amount"><span><b>18,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Badische Caprese<sup class="menu-codes">C,G,J</sup></strong><p>Tomaten mit hausgemachtem badischem Frischkäse, Kapern und Hausdressing, dazu Brot.</p></div><div class="menu-amount"><span><b>16,50&nbsp;€</b></span></div></li>
+</ul>
 </section>
-<section class="block">
-  <div class="wrap">
-    <div class="detail-intro rv" style="margin-bottom:120px">
-      <div class="eyebrow">Unsere Küche</div>
-      <p class="big-p">Tagsüber Kuchen aus der eigenen Backstube und Kaffee aus der <em>La-Cimbali-Siebträgermaschine</em> — abends, bei Veranstaltungen, Küche aus der Region und aller Welt.</p>
-      <p>Jeden Tag erwarten Sie frisch gebackene Kuchen, hausgemachte Tagessuppen und unser beliebtes „Prinzessinenbrot" — dazu Café Créma, klassisch von Hand am Siebträger zubereitet. Wer es herzhaft mag, wird bei unseren Abendveranstaltungen fündig: frische Pasta, vegetarische Gerichte sowie feine Fleisch- und Fischspezialitäten, regional verwurzelt und international inspiriert.</p>
-    </div>
-    <div class="menu-cat">
-      <div class="menu-cat-head rv">
-        <span class="rn">i.</span>
-        <h2>Frühstück</h2>
-        <p>Serviert bis 12 Uhr</p>
-      </div>
-      <div class="dishes">
-      <div class="dish rv"><div class="dish-top"><h3>Frühstück Kunsthalle</h3><span class="dots"></span><span class="p">14,50</span></div><p>Frische Brötchen, Butter, Konfitüren, Käse- und Wurstauswahl, Obst, Orangensaft und ein Heißgetränk nach Wahl.</p></div>
-      <div class="dish rv"><div class="dish-top"><h3>Vegane Stulle</h3><span class="dots"></span><span class="p">9,80</span></div><p>Sauerteigbrot, Frischkäse-Alternative, Tomate, Gurke, Radieschen, Rucola, Beeren und Vinaigrette.</p></div>
-      <div class="dish rv"><div class="dish-top"><h3>Eggs Benedict</h3><span class="dots"></span><span class="p">11,50</span></div><p>Pochierte Eier auf Toast, wahlweise mit Rauchlachs oder Schwarzwälder Schinken, Sauce Hollandaise.</p></div>
-      <div class="dish rv"><div class="dish-top"><h3>Bircher Müsli</h3><span class="dots"></span><span class="p">8,50</span></div><p>Über Nacht gezogene Haferflocken, Joghurt, geriebener Apfel, Nüsse, Honig und Früchte der Saison.</p></div>
-      </div>
-    </div>
-    <div class="menu-cat">
-      <div class="menu-cat-head rv">
-        <span class="rn">ii.</span>
-        <h2>Mittagskarte</h2>
-        <p>Täglich ab 12 Uhr</p>
-      </div>
-      <div class="dishes">
-      <div class="dish rv"><div class="dish-top"><h3>Prinzessinenbrot</h3><span class="dots"></span><span class="p">9,50</span></div><p>Unser Klassiker: üppig belegtes Bauernbrot mit frischem Gemüse, Kräutern und Beeren — hübsch wie ein Kunstwerk, herzhaft wie ein Mittagessen.</p></div>
-      <div class="dish rv"><div class="dish-top"><h3>Suppe des Tages</h3><span class="dots"></span><span class="p">6,80</span></div><p>Täglich frisch zubereitet, serviert mit hausgebackenem Brot.</p></div>
-      <div class="dish rv"><div class="dish-top"><h3>Quiche mit Tomaten & Ricotta</h3><span class="dots"></span><span class="p">11,00</span></div><p>Hausgemachte Quiche mit Kirschtomaten, Ricotta und Basilikum, dazu Blattsalate.</p></div>
-      <div class="dish rv"><div class="dish-top"><h3>Rindercarpaccio</h3><span class="dots"></span><span class="p">15,50</span></div><p>Hauchdünn geschnitten, mit Rucola, Parmesan, Kapern und Zitronen-Olivenöl.</p></div>
-      <div class="dish rv"><div class="dish-top"><h3>Gericht des Tages</h3><span class="dots"></span><span class="p">ab 13,50</span></div><p>Saisonal wechselnd — unser Team berät Sie gern zur aktuellen Empfehlung.</p></div>
-      </div>
-    </div>
-    <div class="menu-cat">
-      <div class="menu-cat-head rv">
-        <span class="rn">iii.</span>
-        <h2>Kuchen & Süßes</h2>
-        <p>Aus eigener Backstube</p>
-      </div>
-      <div class="dishes">
-      <div class="dish rv"><div class="dish-top"><h3>Crêpes mit Beeren</h3><span class="dots"></span><span class="p">7,90</span></div><p>Zwei zarte Crêpes mit Puderzucker, frischen Beeren und Minze — auf Wunsch mit Sahne.</p></div>
-      <div class="dish rv"><div class="dish-top"><h3>Kuchen aus der Vitrine</h3><span class="dots"></span><span class="p">ab 4,50</span></div><p>Täglich wechselnde Auswahl hausgemachter Torten und Kuchen — werfen Sie einen Blick in die Vitrine.</p></div>
-      <div class="dish rv"><div class="dish-top"><h3>Käsekuchen</h3><span class="dots"></span><span class="p">5,20</span></div><p>Cremig auf Mürbeteig, nach hauseigenem Rezept gebacken.</p></div>
-      <div class="dish rv"><div class="dish-top"><h3>Warmer Brownie</h3><span class="dots"></span><span class="p">4,80</span></div><p>Mit Vanilleeis und Karamell — der Klassiker unserer Gäste.</p></div>
-      </div>
-    </div>
-    <div class="menu-cat">
-      <div class="menu-cat-head rv">
-        <span class="rn">iv.</span>
-        <h2>Getränke & Bar</h2>
-        <p>Von Espresso bis Champagner</p>
-      </div>
-      <div class="dishes">
-      <div class="dish rv"><div class="dish-top"><h3>Espresso · Doppio</h3><span class="dots"></span><span class="p">2,80 · 3,50</span></div><p>Von Hand zubereitet an unserer La-Cimbali-Siebträgermaschine.</p></div>
-      <div class="dish rv"><div class="dish-top"><h3>Cappuccino · Latte</h3><span class="dots"></span><span class="p">4,20</span></div><p>Mit frisch aufgeschäumter Milch — auch mit Hafer-, Soja- oder Mandeldrink.</p></div>
-      <div class="dish rv"><div class="dish-top"><h3>Tee-Auswahl</h3><span class="dots"></span><span class="p">3,80</span></div><p>Schwarz, grün, Kräuter und Früchte — fragen Sie nach unserer Teekarte.</p></div>
-      <div class="dish rv"><div class="dish-top"><h3>Aperitif & Bar</h3><span class="dots"></span><span class="p">ab 4,50</span></div><p>Von hausgemachter Limonade bis zum Glas Champagner — unsere Bar lässt keine Wünsche offen.</p></div>
-      </div>
-    </div>
-    <div class="menu-foot rv">
-      <p>Alle Preise in Euro, inkl. MwSt. — Angaben zu Allergenen und Zusatzstoffen erhalten Sie bei unserem Serviceteam. Die Karte wechselt mit den Jahreszeiten.</p>
-    </div>
-  </div>
+<section id="regional" class="menu-course"><h3>Aus der Region</h3>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Gebratene Waldpilze<sup class="menu-codes">A1,C,G,J</sup></strong><p>In Kräuter-Kurkuma-Rahmsauce mit Semmelknödeln und Parmesan.</p></div><div class="menu-amount"><span><b>19,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Badischer Wurstsalat<sup class="menu-codes">1,3,A1,A2,G</sup></strong><p>Mit Fleischwurst, roten Zwiebeln, Essiggurken, Kräuterbutter und Brot.</p></div><div class="menu-amount"><span><b>17,00&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Rote-Bete-Carpaccio<sup class="menu-codes">C,G,J</sup></strong><p>Mit Rucola, Parmesan und Erdnüssen.</p></div><div class="menu-amount"><span><b>16,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Geräucherte Forelle<sup class="menu-codes">3,A1,A2,D</sup></strong><p>Mit Birne, Meerrettichsahne und Brot.</p></div><div class="menu-amount"><span><b>19,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Antipasti-Teller<sup class="menu-codes">1,3,C,G,J</sup></strong><p>Unter anderem mit Schwarzwaldschinken, Paprika, getrockneten Tomaten, Zucchini, Aubergine, Kräuterfrischkäse und Oliven.</p></div><div class="menu-amount"><span><b>19,50&nbsp;€</b></span></div></li>
+</ul>
 </section>
-
-<section class="cta-banner">
-  <div class="bg"><img class="px" src="assets/img/stulle.jpg" alt="" aria-hidden="true" loading="lazy"></div>
-  <div class="wrap">
-    <div class="eyebrow rv">Reservierung</div>
-    <h2 class="serif rv" data-d="1" style="color:#fff">Appetit <em style="color:var(--gold)">bekommen?</em></h2>
-    <p class="rv" data-d="2">Sichern Sie sich Ihren Platz auf der Terrasse über der Lichtentaler Allee.</p>
-    <a href="reservierung.html" class="btn btn-light rv" data-d="3">Tisch reservieren <span class="a">→</span></a>
-  </div>
+<section id="kuchen" class="menu-course"><h3>Kuchen und Dessert</h3>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Tartufo Nero oder Bianco<sup class="menu-codes">G,H</sup></strong><p>Trüffeleiscreme.</p></div><div class="menu-amount"><span><b>8,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Kuchen aus der Vitrine<sup class="menu-codes">A,C,F,G</sup></strong><p>Die Auswahl wechselt täglich. Fragen Sie gern unser Team.</p></div><div class="menu-amount"><span><small>Stück</small> <b>5,90&nbsp;€</b></span></div></li>
+</ul>
 </section>
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <span class="logo-type">Café <i>Kunsthalle</i></span>
-        <p>Einzigartige Verbindung von Kunst und Genuss — inmitten der Staatlichen Kunsthalle an der Lichtentaler Allee in Baden-Baden.</p>
-        <div class="socials">
-          <a href="https://www.facebook.com/CafeKunsthalleBadenBaden/" target="_blank" rel="noopener" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.397 20.997v-8.196h2.765l.411-3.209h-3.176V7.548c0-.926.258-1.56 1.587-1.56h1.684V3.127A22.336 22.336 0 0 0 14.201 3c-2.444 0-4.122 1.492-4.122 4.231v2.355H7.332v3.209h2.753v8.202h3.312z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/cafekunsthalle.badenbaden/" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-          </a>
-        </div>
-      </div>
-      <div>
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="das-cafe.html">Das Café</a></li>
-          <li><a href="ueber-uns.html">Über uns</a></li>
-          <li><a href="speisekarte.html">Speisekarte</a></li>
-          <li><a href="feiern.html">Feiern</a></li>
-          <li><a href="reservierung.html">Reservieren</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Feiern</h4>
-        <ul>
-          <li><a href="feiern/hochzeiten.html">Hochzeiten</a></li>
-          <li><a href="feiern/geburtstage.html">Geburtstage</a></li>
-          <li><a href="feiern/jubilaeen.html">Jubiläen</a></li>
-          <li><a href="feiern/musik-tanz.html">Musik & Tanz</a></li>
-          <li><a href="feiern/firmenfeiern.html">Firmenfeiern</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Kontakt</h4>
-        <ul>
-          <li>Lichtentaler Allee 8A · 76530 Baden-Baden</li>
-          <li style="margin-top:12px"><i>Festnetz</i> · <a href="tel:+497221392000">07221 392 000</a></li>
-          <li><i>Inhaber</i> · <a href="tel:+491734045678">0173 4045678</a></li>
-          <li><i>Inhaberin</i> · <a href="tel:+491734269142">0173 4269 142</a></li>
-          <li style="margin-top:12px"><a href="mailto:info@cafe-kunsthalle.de">info@cafe-kunsthalle.de</a></li>
-          <li style="margin-top:12px">Di – So <i>· 10:00 – 18:00</i></li>
-          <li>Montag <i>· Ruhetag</i></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-base">
-      <span>© 2026 Café Kunsthalle · Baden-Baden</span>
-      <nav>
-        <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html">Datenschutz</a>
-      </nav>
+      </section>
+      <section class="menu-sheet" id="getraenke" aria-labelledby="drink-title">
+        <div class="menu-title"><h2 id="drink-title">Getränkekarte</h2><span>Oktober 2025</span></div>
+        <details class="menu-fold"><summary><h3>Eis und Dessert</h3></summary><div class="menu-fold-body">
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Eis-Café<sup class="menu-codes">1,7,G</sup></strong><p>Vanilleeis, Kaffee und Sahne.</p></div><div class="menu-amount"><span><b>8,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Eis-Schokolade<sup class="menu-codes">1,G</sup></strong><p>Schokoladeneis, Vanilleeis, Kakao und Sahne.</p></div><div class="menu-amount"><span><b>8,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>„Sanfter Engel“<sup class="menu-codes">1,G</sup></strong><p>Vanilleeis, Orangensaft und Sahne.</p></div><div class="menu-amount"><span><b>8,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Milch-Shake<sup class="menu-codes">1,G</sup></strong><p>Vanille, Schokolade, Erdbeere oder Stracciatella.</p></div><div class="menu-amount"><span><b>8,00&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Gemischtes Eis<sup class="menu-codes">1,G</sup></strong><p>Mit oder ohne Sahne.</p></div><div class="menu-amount"><span><b>8,50&nbsp;€</b></span></div></li>
+</ul>
+</div></details>
+<details class="menu-fold"><summary><h3>Kaffee und Tee</h3></summary><div class="menu-fold-body">
+<h4 class="menu-subcategory">Café<sup class="menu-codes">7</sup> und heiße Getränke</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Espresso</strong></div><div class="menu-amount"><span><b>3,30&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Espresso macchiato<sup class="menu-codes">G</sup></strong></div><div class="menu-amount"><span><b>3,60&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Espresso doppio</strong></div><div class="menu-amount"><span><b>4,90&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Café Crèma</strong></div><div class="menu-amount"><span><b>4,10&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Milchkaffee<sup class="menu-codes">G</sup></strong></div><div class="menu-amount"><span><b>4,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Cappuccino italiano<sup class="menu-codes">G</sup></strong></div><div class="menu-amount"><span><b>4,30&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Cappuccino Albanese mit Honig<sup class="menu-codes">G</sup></strong></div><div class="menu-amount"><span><b>5,90&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Flat White</strong></div><div class="menu-amount"><span><b>4,90&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Latte macchiato<sup class="menu-codes">G</sup></strong></div><div class="menu-amount"><span><b>5,10&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Kännchen Café</strong></div><div class="menu-amount"><span><b>6,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Hot Chocolate mit Sahne<sup class="menu-codes">G</sup></strong></div><div class="menu-amount"><span><b>5,70&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Irish Coffee<sup class="menu-codes">G</sup></strong></div><div class="menu-amount"><span><b>7,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Heiße Zitrone</strong></div><div class="menu-amount"><span><b>4,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Heißer Apfelsaft mit einem Schuss Obstbrand</strong></div><div class="menu-amount"><span><b>7,10&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Heiße Milch mit Honig<sup class="menu-codes">G</sup></strong></div><div class="menu-amount"><span><b>4,80&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Bailey’s Spezials</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Bailey’s Cappuccino<sup class="menu-codes">4,G</sup></strong></div><div class="menu-amount"><span><b>7,70&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Bailey’s Coffee<sup class="menu-codes">4</sup></strong></div><div class="menu-amount"><span><b>7,70&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Bailey’s heiße Schokolade<sup class="menu-codes">4,G</sup></strong></div><div class="menu-amount"><span><b>7,70&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Teespezialitäten im Kännchen</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Jungpana, Darjeeling</strong></div><div class="menu-amount"><span><b>6,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Earl Grey</strong></div><div class="menu-amount"><span><b>6,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Morgen Tau</strong></div><div class="menu-amount"><span><b>6,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Fancy Sencha</strong></div><div class="menu-amount"><span><b>6,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Tee mit frischem Ingwer und Minze</strong></div><div class="menu-amount"><span><b>7,50&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Teespezialitäten im Glas</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Grüner Tee, Pfefferminz-, Kamillen- oder Kräutertee</strong></div><div class="menu-amount"><span><b>4,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Früchtetee</strong></div><div class="menu-amount"><span><b>4,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Roibosh Vanilla</strong></div><div class="menu-amount"><span><b>4,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>English Breakfast</strong></div><div class="menu-amount"><span><b>4,50&nbsp;€</b></span></div></li>
+</ul>
+</div></details>
+<details class="menu-fold"><summary><h3>Alkoholfreie Getränke</h3></summary><div class="menu-fold-body">
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Black Forest, still</strong></div><div class="menu-amount"><span><small>0,25 l</small> <b>4,10&nbsp;€</b></span><span><small>0,50 l</small> <b>6,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Peterstaler, medium</strong></div><div class="menu-amount"><span><small>0,25 l</small> <b>4,10&nbsp;€</b></span><span><small>0,50 l</small> <b>6,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Coca-Cola<sup class="menu-codes">4,7</sup>, Cola light<sup class="menu-codes">4,7,10</sup>, Fanta<sup class="menu-codes">3,4</sup> oder Sprite<sup class="menu-codes">4</sup></strong></div><div class="menu-amount"><span><small>0,25 l</small> <b>4,80&nbsp;€</b></span><span><small>0,40 l</small> <b>6,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Schweppes Bitter Lemon<sup class="menu-codes">3,8</sup></strong></div><div class="menu-amount"><span><small>0,20 l</small> <b>4,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Schweppes Tonic Water<sup class="menu-codes">8</sup></strong></div><div class="menu-amount"><span><small>0,20 l</small> <b>4,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Schweppes Ginger Ale<sup class="menu-codes">1</sup></strong></div><div class="menu-amount"><span><small>0,20 l</small> <b>4,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Apfelschorle</strong></div><div class="menu-amount"><span><small>0,25 l</small> <b>4,50&nbsp;€</b></span><span><small>0,40 l</small> <b>6,10&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Johannisbeerschorle<sup class="menu-codes">1,2,4</sup></strong></div><div class="menu-amount"><span><small>0,25 l</small> <b>4,50&nbsp;€</b></span><span><small>0,40 l</small> <b>6,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Zitrone natur</strong></div><div class="menu-amount"><span><small>0,25 l</small> <b>4,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Bionade Holunder</strong></div><div class="menu-amount"><span><small>0,33 l</small> <b>5,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Bionade Ingwer-Orange</strong></div><div class="menu-amount"><span><small>0,33 l</small> <b>5,50&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Frisch gepresste Säfte</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Orangensaft</strong></div><div class="menu-amount"><span><small>0,20 l</small> <b>8,50&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Säfte und Nektare</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Apfel</strong></div><div class="menu-amount"><span><small>0,25 l</small> <b>4,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Orange</strong></div><div class="menu-amount"><span><small>0,25 l</small> <b>4,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Johannisbeere</strong></div><div class="menu-amount"><span><small>0,25 l</small> <b>4,80&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Birne</strong></div><div class="menu-amount"><span><small>0,25 l</small> <b>4,80&nbsp;€</b></span></div></li>
+</ul>
+</div></details>
+<details class="menu-fold"><summary><h3>Weine vom Weingut Knapp, Baden-Baden</h3></summary><div class="menu-fold-body">
+<h4 class="menu-subcategory">Weißwein</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>2023 Baden-Badener Veltliner, unser Hauswein</strong><p>Würzig, fruchtig und frisch, mit trockener Pfeffernote im Abgang. Rebanlagen mit Sondergenehmigung des Regierungspräsidiums Karlsruhe.</p></div><div class="menu-amount"><span><small>0,20 l</small> <b>8,50&nbsp;€</b></span><span><small>0,75 l</small> <b>28,00&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>2023 Riesling Silberbuckel</strong><p>Von 20-jährigen Reben. Trocken, mit Apfelduft, honiggelb mit kristallenen Reflexen.</p></div><div class="menu-amount"><span><small>0,20 l</small> <b>8,50&nbsp;€</b></span><span><small>0,75 l</small> <b>28,00&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>2023 Sauvignon Blanc</strong><p>Trocken, goldgelb, mit einem Duft von Quitten und Aprikosen.</p></div><div class="menu-amount"><span><small>0,20 l</small> <b>8,50&nbsp;€</b></span><span><small>0,75 l</small> <b>28,00&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Roséwein</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>2018 Rosé, Spätburgunder</strong><p>Frischer, leichter und trockener Rosé mit zarten Erdbeer- und Himbeernoten, im Stil eines provenzalischen Rosés.</p></div><div class="menu-amount"><span><small>0,20 l</small> <b>8,50&nbsp;€</b></span><span><small>0,75 l</small> <b>28,00&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Rotwein</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>2018 Pinot Noir, Spätburgunder</strong><p>Trocken, im Barriquefass gereift, mit Noten von schwarzen Johannisbeeren und ausgewogenem Abgang.</p></div><div class="menu-amount"><span><small>0,20 l</small> <b>8,50&nbsp;€</b></span><span><small>0,75 l</small> <b>29,00&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Weinschorle</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Weinschorle, weiß oder rot</strong></div><div class="menu-amount"><span><small>0,20 l</small> <b>6,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Rosé-Schorle mit frischer Minze und Limetten</strong></div><div class="menu-amount"><span><small>0,20 l</small> <b>7,50&nbsp;€</b></span></div></li>
+</ul>
+</div></details>
+<details class="menu-fold"><summary><h3>Aperitif, Champagner und Bier</h3></summary><div class="menu-fold-body">
+<h4 class="menu-subcategory">Prosecco<sup class="menu-codes">L</sup></h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Hugo<sup class="menu-codes">4</sup></strong><p>Prosecco, Holunderblütensirup und frische Minze.</p></div><div class="menu-amount"><span><small>0,25 l</small> <b>10,00&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Aperol Spritz<sup class="menu-codes">4,8</sup></strong><p>Prosecco, Aperol und eine Scheibe Orange.</p></div><div class="menu-amount"><span><small>0,25 l</small> <b>10,00&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Prosecco Scavi-Ray</strong></div><div class="menu-amount"><span><small>0,10 l</small> <b>8,00&nbsp;€</b></span><span><small>0,75 l</small> <b>42,00&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Champagner<sup class="menu-codes">L</sup></h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Moët Chandon Brut</strong></div><div class="menu-amount"><span><small>0,75 l</small> <b>120,00&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Moët Chandon Rosé</strong></div><div class="menu-amount"><span><small>0,75 l</small> <b>120,00&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Bier<sup class="menu-codes">A</sup></h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Alpirsbacher Pils<sup class="menu-codes">3</sup></strong></div><div class="menu-amount"><span><small>0,33 l</small> <b>4,60&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Alpirsbacher Pils, alkoholfrei<sup class="menu-codes">3</sup></strong></div><div class="menu-amount"><span><small>0,33 l</small> <b>4,60&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Alpirsbacher Radler<sup class="menu-codes">3,10</sup></strong></div><div class="menu-amount"><span><small>0,33 l</small> <b>4,60&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Alpirsbacher Hefe Hell<sup class="menu-codes">1</sup></strong></div><div class="menu-amount"><span><small>0,50 l</small> <b>6,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Alpirsbacher Hefe Hell, alkoholfrei<sup class="menu-codes">1</sup></strong></div><div class="menu-amount"><span><small>0,50 l</small> <b>6,50&nbsp;€</b></span></div></li>
+</ul>
+</div></details>
+<details class="menu-fold"><summary><h3>Cocktails und Longdrinks</h3></summary><div class="menu-fold-body">
+<h4 class="menu-subcategory">Cocktails</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Caipirinha</strong><p>Rum, Cachaça, brauner Zucker und Limetten.</p></div><div class="menu-amount"><span><b>10,90&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Cuba Libre<sup class="menu-codes">4,7</sup></strong><p>Rum, Limetten und Coca-Cola.</p></div><div class="menu-amount"><span><b>10,90&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Da Vinchi „Code“<sup class="menu-codes">1</sup></strong><p>Vodka, brauner Zucker, Limetten, Minze und Ginger Ale.</p></div><div class="menu-amount"><span><b>10,90&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Alkoholfreie Cocktails</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Virgin Mojito<sup class="menu-codes">1</sup></strong><p>Limetten, brauner Zucker, Minze und Ginger Ale.</p></div><div class="menu-amount"><span><b>9,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Strawberry Kiss<sup class="menu-codes">1</sup></strong><p>Orangensaft, Zitronensaft, Limonade und Erdbeersirup.</p></div><div class="menu-amount"><span><b>9,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>One for the Road<sup class="menu-codes">1</sup></strong><p>Orangen-, Birnen- und Johannisbeersaft mit Kiwisirup.</p></div><div class="menu-amount"><span><b>9,50&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Longdrinks</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Gin Tonic<sup class="menu-codes">3,8</sup></strong></div><div class="menu-amount"><span><b>10,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Alpha Noble Vodka Lemon<sup class="menu-codes">3,8</sup></strong></div><div class="menu-amount"><span><b>10,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Alpha Noble Vodka Tonic<sup class="menu-codes">8</sup></strong></div><div class="menu-amount"><span><b>10,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Alpha Noble Vodka Orange</strong></div><div class="menu-amount"><span><b>10,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Campari Orange<sup class="menu-codes">4</sup></strong></div><div class="menu-amount"><span><b>10,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Campari Soda<sup class="menu-codes">4</sup></strong></div><div class="menu-amount"><span><b>10,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Ron Varadero Cola<sup class="menu-codes">4,7</sup></strong></div><div class="menu-amount"><span><b>10,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Whisky Cola<sup class="menu-codes">4,7</sup></strong></div><div class="menu-amount"><span><b>10,50&nbsp;€</b></span></div></li>
+</ul>
+</div></details>
+<details class="menu-fold"><summary><h3>Spirituosen und Digestifs</h3></summary><div class="menu-fold-body">
+<h4 class="menu-subcategory">Spirituosen</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Malteserkreuz Aquavit</strong></div><div class="menu-amount"><span><small>2 cl</small> <b>4,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Linie Aquavit</strong></div><div class="menu-amount"><span><small>2 cl</small> <b>4,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Sierra Tequila Silver / Reposado</strong></div><div class="menu-amount"><span><small>2 cl</small> <b>4,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Alpha Noble Premium Vodka</strong></div><div class="menu-amount"><span><small>4 cl</small> <b>6,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Three Sixty, Diamond Filtration, Vodka</strong></div><div class="menu-amount"><span><small>4 cl</small> <b>6,50&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Bitters</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Campari<sup class="menu-codes">1</sup></strong></div><div class="menu-amount"><span><small>4 cl</small> <b>5,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Aperol</strong></div><div class="menu-amount"><span><small>4 cl</small> <b>5,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Ramazzotti</strong></div><div class="menu-amount"><span><small>4 cl</small> <b>5,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Averna</strong></div><div class="menu-amount"><span><small>4 cl</small> <b>5,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Punt e Mes</strong></div><div class="menu-amount"><span><small>4 cl</small> <b>5,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Underberg</strong><p>In der kleinen Flasche.</p></div><div class="menu-amount"><span><small>2 cl</small> <b>3,50&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Aperitifs</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Martini Bianco<sup class="menu-codes">1</sup></strong></div><div class="menu-amount"><span><small>5 cl</small> <b>5,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Martini Rosso<sup class="menu-codes">1</sup></strong></div><div class="menu-amount"><span><small>5 cl</small> <b>5,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Martini Extra Dry</strong></div><div class="menu-amount"><span><small>5 cl</small> <b>5,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Martini d’Oro<sup class="menu-codes">1</sup></strong></div><div class="menu-amount"><span><small>5 cl</small> <b>5,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Pernod</strong></div><div class="menu-amount"><span><small>5 cl</small> <b>5,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Ricard</strong></div><div class="menu-amount"><span><small>5 cl</small> <b>5,50&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Liköre</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Bailey’s Irish Cream</strong><p>Auf Eis.</p></div><div class="menu-amount"><span><small>4 cl</small> <b>6,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Amaretto Disaronno</strong></div><div class="menu-amount"><span><small>4 cl</small> <b>6,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Cointreau</strong></div><div class="menu-amount"><span><small>4 cl</small> <b>6,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Grand Marnier</strong></div><div class="menu-amount"><span><small>4 cl</small> <b>6,50&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Cognac und Brandy</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Rémy Martin V.S.O.P.</strong></div><div class="menu-amount"><span><small>2 cl</small> <b>4,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Carlos I</strong></div><div class="menu-amount"><span><small>4 cl</small> <b>6,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Metaxa *****</strong></div><div class="menu-amount"><span><small>2 cl</small> <b>4,50&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Grappa und Edelbrände</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Grappa</strong></div><div class="menu-amount"><span><small>2 cl</small> <b>4,30&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Poire Williams</strong></div><div class="menu-amount"><span><small>2 cl</small> <b>4,30&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Mirabelle</strong></div><div class="menu-amount"><span><small>2 cl</small> <b>4,30&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Kirsch</strong></div><div class="menu-amount"><span><small>2 cl</small> <b>4,30&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Quetsch d’Alsace</strong></div><div class="menu-amount"><span><small>2 cl</small> <b>4,30&nbsp;€</b></span></div></li>
+</ul>
+<h4 class="menu-subcategory">Whisky</h4>
+<ul class="menu-items">
+<li><div class="menu-dish"><strong>Bourbon Jack Daniels</strong></div><div class="menu-amount"><span><small>4 cl</small> <b>6,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Scotch Johnny Walker Red Label</strong></div><div class="menu-amount"><span><small>4 cl</small> <b>6,50&nbsp;€</b></span></div></li>
+<li><div class="menu-dish"><strong>Chivas Regal</strong></div><div class="menu-amount"><span><small>4 cl</small> <b>8,50&nbsp;€</b></span></div></li>
+</ul>
+</div></details>
+      </section>
+      <aside class="menu-note" aria-labelledby="menu-note-title">
+        <h2 id="menu-note-title">Allergene und Zusatzstoffe</h2>
+        <p>Die hochgestellten Zeichen entsprechen den Angaben auf unseren gedruckten Karten. Wenn Sie eine Allergie oder Unverträglichkeit haben, fragen Sie unser Team bitte vor der Bestellung. Sie erreichen uns auch unter <a href="tel:+497221392000">07221 392000</a>.</p>
+      </aside>
     </div>
   </div>
-</footer>
-<script src="assets/js/main.js"></script>
-<a class="wa-float" href="https://wa.me/491734045678" target="_blank" rel="noopener" aria-label="Per WhatsApp kontaktieren">
-<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-</a>
-</body>
-</html>
+  <section class="menu-downloads" id="karten-pdf">
+    <div class="container menu-download-grid" id="archiv">
+      <div><p class="eyebrow">Zum Mitnehmen</p><h2>Die Karten <em>als PDF.</em></h2></div>
+      <div class="menu-docs"><a href="assets/media/speisekarte.pdf"><span>Speisekarte</span><small>PDF · 2 Seiten <b aria-hidden="true">↗</b></small></a><a href="assets/media/getraenkekarte.pdf"><span>Getränkekarte</span><small>PDF · 8 Seiten <b aria-hidden="true">↗</b></small></a></div>
+    </div>
+  </section>
+</main><footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><img src="assets/media/logo-kunsthalle.png" width="38" height="46" alt=""><div>Café Kunsthalle<small>Baden-Baden</small></div></div><div><h2>Entdecken</h2><a href="das-cafe.html">Das Café</a><a href="abends.html">Abends im Museum</a><a href="feiern.html">Feiern & Kongress</a><a href="art-now.html">Kunst im Café</a><a href="impressionen.html">Impressionen</a></div><div><h2>Ihr Besuch</h2><a href="speisekarte.html">Speisekarte</a><a href="reservierung.html">Tisch anfragen</a><a href="gutscheine.html">Gutscheine</a><a href="ueber-uns.html">Ihre Gastgeber</a></div><div><h2>Kontakt</h2><p>Lichtentaler Allee 8a<br>76530 Baden-Baden</p><a href="tel:+497221392000">07221 392000</a><a href="mailto:info@cafe-kunsthalle.de">info@cafe-kunsthalle.de</a></div></div><div class="container foot-base"><span>© Café Kunsthalle Baden-Baden</span><div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></div></footer></body></html>
