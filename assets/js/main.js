@@ -1,105 +1,81 @@
-/* Café Kunsthalle — main.js */
-(function () {
+(() => {
   'use strict';
-
-  /* Preloader */
-  window.addEventListener('load', function () {
-    var l = document.getElementById('loader');
-    if (l) setTimeout(function () { l.classList.add('done'); }, 350);
+  const nav = document.querySelector('#site-nav');
+  const toggle = document.querySelector('.nav-toggle');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+  }
+  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  document.addEventListener('click', event => {
+    if (nav.classList.contains('open') && !event.target.closest('.site-header')) setMenu(false);
   });
-  setTimeout(function () {
-    var l = document.getElementById('loader');
-    if (l) l.classList.add('done');
-  }, 2600);
-
-  /* Nav: transparent über Hero, solide beim Scrollen */
-  var nav = document.getElementById('nav');
-  var t = parseFloat(nav.getAttribute('data-threshold') || '64');
-  function onScroll() {
-    /* t < 0: Navigation immer solide (Seiten ohne Bild-Hero) */
-    nav.classList.toggle('solid', t < 0 || window.scrollY > 64);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* Mobile Navigation */
-  window.mNav = function () {
-    document.getElementById('bg').classList.toggle('x');
-    var m = document.getElementById('mn');
-    m.classList.toggle('open');
-    document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
-  };
-
-  /* Reservierungsformular — oeffnet WhatsApp mit vorformulierter Anfrage */
-  window.sendRes = function () {
-    var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
-    var name = v('n1'), tel = v('n2'), mail = v('n3');
-    if (!name || (!mail && !tel)) {
-      alert('Bitte geben Sie Ihren Namen sowie E-Mail oder Telefonnummer an.');
-      return;
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      setMenu(false);
+      toggle.focus();
     }
-    var lines = [
-      'Reservierungsanfrage — Café Kunsthalle',
-      '',
-      'Name: ' + name,
-      tel ? 'Telefon: ' + tel : null,
-      mail ? 'E-Mail: ' + mail : null,
-      'Personen: ' + v('n4'),
-      v('n5') ? 'Datum: ' + v('n5') : null,
-      'Uhrzeit: ' + v('n6'),
-      v('n7') ? '' : null,
-      v('n7') ? 'Nachricht: ' + v('n7') : null
-    ].filter(function (l) { return l !== null; });
-    var url = 'https://wa.me/491734045678?text=' + encodeURIComponent(lines.join('\n'));
-    window.open(url, '_blank', 'noopener');
-    document.getElementById('ok').style.display = 'block';
-    var rf = document.getElementById('rf');
-    rf.style.opacity = '0.3';
-    rf.style.pointerEvents = 'none';
-    document.querySelector('.res-send').style.display = 'none';
-  };
-
-  /* Google Maps — DSGVO Click-to-Load */
-  window.loadMap = function () {
-    var f = document.getElementById('mf');
-    f.src = f.getAttribute('data-src');
-    f.style.display = 'block';
-    document.getElementById('mg').style.display = 'none';
-  };
-
-  /* Scroll-Reveal */
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
-  } else {
-    document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('go'); });
+  });
+  window.matchMedia('(min-width:991px)').addEventListener('change', event => {
+    if (event.matches) setMenu(false);
+  });
+  const slides = Array.from(document.querySelectorAll('.hero-slide'));
+  let slideIndex = 0;
+  for (const button of document.querySelectorAll('[data-slide]')) {
+    button.addEventListener('click', () => {
+      slides[slideIndex].hidden = true;
+      slideIndex = (slideIndex + Number(button.dataset.slide) + slides.length) % slides.length;
+      const slide = slides[slideIndex];
+      slide.hidden = false;
+      const count = String(slideIndex + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+      document.querySelector('#slide-counter').textContent = count;
+      document.querySelector('#slide-caption').textContent = slide.dataset.cap;
+      document.querySelector('#slide-announcement').textContent = slide.dataset.cap + ', Bild ' + count;
+    });
   }
+  const items = Array.from(document.querySelectorAll('.gallery-item'));
+  const dialog = document.querySelector('#lightbox');
+  if (!dialog || !items.length) return;
+  const photo = document.querySelector('#lightbox-image');
+  const caption = document.querySelector('#lightbox-caption');
+  const filters = document.querySelectorAll('[data-filter]');
+  let visible = items;
+  let active = 0;
 
-  /* Sanfter Parallax auf Hero-/Banner-Bildern */
-  var pxEls = document.querySelectorAll('.px');
-  if (pxEls.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var ticking = false;
-    function parallax() {
-      pxEls.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < window.innerHeight) {
-          var shift = (r.top) * -0.12;
-          el.style.transform = 'translateY(' + shift.toFixed(1) + 'px) scale(1.12)';
-        }
-      });
-      ticking = false;
-    }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { requestAnimationFrame(parallax); ticking = true; }
-    }, { passive: true });
-    parallax();
+  function displayPhoto(index) {
+    active = (index + visible.length) % visible.length;
+    const item = visible[active];
+    photo.src = item.href;
+    photo.alt = item.dataset.caption;
+    caption.textContent = (active + 1) + ' / ' + visible.length + ' · ' + item.dataset.caption;
   }
-
-  /* Datum: nur zukünftige Daten wählbar */
-  var d = document.getElementById('n5');
-  if (d) d.min = new Date().toISOString().split('T')[0];
+  for (const filter of filters) {
+    filter.addEventListener('click', () => {
+      for (const button of filters) button.setAttribute('aria-pressed', String(button === filter));
+      for (const item of items) item.hidden = filter.dataset.filter !== 'Alle' && item.dataset.category !== filter.dataset.filter;
+      visible = items.filter(item => !item.hidden);
+      document.querySelector('#gallery-status').textContent = visible.length + ' Fotos im Bereich ' + filter.dataset.filter;
+    });
+  }
+  for (const item of items) {
+    item.addEventListener('click', event => {
+      if (typeof dialog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      displayPhoto(visible.indexOf(item));
+      dialog.showModal();
+    });
+  }
+  for (const button of dialog.querySelectorAll('[data-lb]')) {
+    button.addEventListener('click', () => displayPhoto(active + Number(button.dataset.lb)));
+  }
+  dialog.querySelector('.lb-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    displayPhoto(active + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
 })();
