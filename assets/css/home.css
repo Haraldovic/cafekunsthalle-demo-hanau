@@ -34,14 +34,15 @@
 .mast-arrow { display: none; }
 .mast-actions .btn { padding-inline: clamp(14px, 1.65vw, 24px); }
 .mast-actions .btn.primary {
-  background: #f28e32;
-  border-color: #f28e32;
+  background: #ee7f00;
+  border-color: #a95500;
   color: #2c261c;
 }
 .mast-actions .btn.primary:is(:hover,:focus-visible) {
-  background: #ff9f47;
-  border-color: #c66d24;
+  background: #ff941a;
+  border-color: #884400;
 }
+.mast-actions .btn.primary:focus-visible { outline-color: var(--ink); }
 
 .mast-link {
   display: inline-flex;
@@ -256,15 +257,6 @@
     font: 600 1.125rem/1.4 var(--sans);
     letter-spacing: 0;
     text-align: left;
-  }
-  .mast-actions .btn.mast-event {
-    background: #95471f;
-    border-color: #95471f;
-    color: #fffaf0;
-  }
-  .mast-actions .btn.mast-event:is(:hover, :focus-visible) {
-    background: #793717;
-    border-color: #793717;
   }
   .mast-actions .mast-menu {
     border: 1px solid #6a7c70;
